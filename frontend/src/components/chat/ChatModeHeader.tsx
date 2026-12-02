@@ -7,12 +7,13 @@ import type { ChatMode } from '../../types';
 const MODE_CONFIG: Record<Exclude<ChatMode, 'general'>, {
     icon: FC<{ size?: number; className?: string }>;
     label: string;
+    subtitle: string;
 }> = {
-    clinic: { icon: Stethoscope, label: 'AI 诊室' },
-    insurance: { icon: ShieldCheck, label: '医保专区' },
-    pharmacy: { icon: Pill, label: '药管家' },
-    report: { icon: FileText, label: '报告解读' },
-    dashboard: { icon: Activity, label: '健康数据' },
+    clinic: { icon: Stethoscope, label: 'AI 诊室', subtitle: '预问诊与科室分诊' },
+    insurance: { icon: ShieldCheck, label: '医保专区', subtitle: '凭证、余额与政策' },
+    pharmacy: { icon: Pill, label: '药管家', subtitle: '用药安全与药店' },
+    report: { icon: FileText, label: '报告解读', subtitle: '检验单逐项分析' },
+    dashboard: { icon: Activity, label: '健康数据', subtitle: '日常活力追踪' },
 };
 
 const ChatModeHeader: FC = () => {
@@ -25,20 +26,27 @@ const ChatModeHeader: FC = () => {
     const Icon = config.icon;
 
     return (
-        <div className="shrink-0 mx-4 mb-1 flex items-center gap-3 rounded-full bg-white/90 pl-1.5 pr-1.5 py-1.5 shadow-raised animate-rise motion-reduce:animate-none">
-            <span className="w-9 h-9 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+        <div className="shrink-0 z-10 mx-4 mt-2.5 mb-1 flex items-center gap-2.5 rounded-full surface-card ring-1 ring-inset ring-brand-200/75 pl-1.5 pr-1.5 py-1.5 animate-rise motion-reduce:animate-none">
+            <span className="w-9 h-9 rounded-full bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/70 flex items-center justify-center shrink-0">
                 <Icon size={18} />
             </span>
-            <span className={`flex-1 min-w-0 truncate font-semibold text-ink-900 ${isElderMode ? 'text-title' : 'text-callout'}`}>
-                {config.label}
-            </span>
+            <div className="flex-1 min-w-0 flex items-baseline gap-2">
+                <span className={`shrink-0 font-display font-semibold text-ink-900 ${isElderMode ? 'text-title' : 'text-callout'}`}>
+                    {config.label}
+                </span>
+                {!isElderMode && chatMode !== 'clinic' && (
+                    <span className="truncate text-caption text-ink-500">
+                        {config.subtitle}
+                    </span>
+                )}
+            </div>
             {chatMode === 'clinic' && (
                 <button
                     onClick={openVoiceCall}
                     title="语音问诊"
-                    className={`flex items-center gap-1.5 rounded-full bg-brand-700 px-3.5 font-semibold text-white shadow-raised hover:bg-brand-800 active:scale-[0.98] transition duration-fast shrink-0 ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'}`}
+                    className={`flex items-center gap-1.5 rounded-full bg-gradient-to-br from-brand-600 to-brand-800 px-3.5 font-semibold text-white shadow-raised ring-1 ring-inset ring-white/20 hover:from-brand-700 hover:to-brand-900 active:scale-[0.98] transition duration-fast shrink-0 ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'}`}
                 >
-                    <Phone size={15} fill="currentColor" strokeWidth={0} /> 语音问诊
+                    <Phone size={14} fill="currentColor" strokeWidth={0} /> 语音问诊
                 </button>
             )}
             <button

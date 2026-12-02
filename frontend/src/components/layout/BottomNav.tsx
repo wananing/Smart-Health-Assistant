@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useGlobalStore } from '../../store/GlobalContext';
 import { MODULES } from '../../data/mockData';
 import type { ChatMessage, ChatMode } from '../../types';
@@ -15,17 +15,6 @@ const BottomNav = () => {
     const { isElderMode, chatMode, enterChatMode, exitChatMode, messages, setMessages, threadId, setThreadId } = useGlobalStore();
     const [inputValue, setInputValue] = useState('');
     const [isVisionUploading, setIsVisionUploading] = useState(false);
-
-    useEffect(() => {
-        const handleCustomMessage = (e: Event) => {
-            const ce = e as CustomEvent<string>;
-            if (ce.detail) {
-                handleSend(ce.detail);
-            }
-        };
-        window.addEventListener('chat:send', handleCustomMessage);
-        return () => window.removeEventListener('chat:send', handleCustomMessage);
-    }, [messages, isElderMode, threadId]);
 
     const handleSend = async (text = inputValue) => {
         const content = text.trim();
@@ -85,7 +74,6 @@ const BottomNav = () => {
                 },
                 onModeChange: (mode: ChatMode) => {
                     if (mode === 'general') {
-                        // Backend routed to advisor_node — user exited a specialized mode.
                         exitChatMode();
                     } else {
                         enterChatMode(mode);
@@ -109,6 +97,20 @@ const BottomNav = () => {
             threadId
         );
     };
+
+    const sendRef = useRef(handleSend);
+    sendRef.current = handleSend;
+
+    useEffect(() => {
+        const handleCustomMessage = (e: Event) => {
+            const ce = e as CustomEvent<string>;
+            if (ce.detail) {
+                void sendRef.current(ce.detail);
+            }
+        };
+        window.addEventListener('chat:send', handleCustomMessage);
+        return () => window.removeEventListener('chat:send', handleCustomMessage);
+    }, []);
 
     const handleVisionUpload = async (file: File, scanType: VisionScanType) => {
         if (!file.type.startsWith('image/')) return;
@@ -207,9 +209,9 @@ const BottomNav = () => {
     };
 
     return (
-        <footer className="absolute bottom-0 left-0 w-full z-40 font-cn rounded-t-card bg-white/95 backdrop-blur-md shadow-docked pt-3 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
-            {/* Module shortcuts — switch chatMode context instead of navigating to pages */}
-            <nav className="flex gap-2 overflow-x-auto scrollbar-hide px-4 pb-3" aria-label="功能入口">
+        <footer className="absolute bottom-0 left-0 w-full z-40 font-cn rounded-t-card bg-ink-50/92 backdrop-blur-xl ring-1 ring-inset ring-white/80 shadow-docked pt-2.5 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
+            {/* Module shortcuts — switch chatMode context with soft right-edge scroll fade */}
+            <nav className="flex gap-2 overflow-x-auto scrollbar-hide mask-fade-right pl-4 pr-8 pb-2.5" aria-label="功能入口">
                 {MODULES.map((mod) => {
                     const active = chatMode === mod.id;
                     return (
@@ -217,11 +219,11 @@ const BottomNav = () => {
                             key={mod.id}
                             onClick={() => enterChatMode(mod.id)}
                             aria-current={active ? 'page' : undefined}
-                            className={`shrink-0 flex items-center gap-1.5 rounded-full pl-2.5 pr-3.5 whitespace-nowrap active:scale-[0.97] transition duration-fast ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'} ${active
-                                ? 'bg-brand-700 text-white font-semibold shadow-raised'
-                                : 'bg-white text-ink-700 ring-1 ring-inset ring-ink-200 hover:bg-brand-50 hover:ring-brand-200'}`}
+                            className={`shrink-0 flex items-center gap-1.5 rounded-full pl-3 pr-3.5 whitespace-nowrap active:scale-[0.97] transition duration-fast ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'} ${active
+                                ? 'bg-brand-700 text-white font-semibold shadow-raised ring-1 ring-inset ring-white/20'
+                                : 'bg-white/95 text-ink-800 shadow-raised ring-1 ring-inset ring-ink-200/85 hover:bg-brand-50 hover:text-brand-800 hover:ring-brand-200'}`}
                         >
-                            <mod.icon size={isElderMode ? 20 : 16} className={active ? 'text-white' : 'text-brand-700'} />
+                            <mod.icon size={isElderMode ? 20 : 16} className={active ? 'text-brand-100' : 'text-brand-700'} />
                             {mod.name}
                         </button>
                     );
@@ -231,7 +233,7 @@ const BottomNav = () => {
                 <InputBar
                     inputValue={inputValue}
                     setInputValue={setInputValue}
-                    onSend={() => handleSend()}
+                    onSend={() => void handleSend()}
                     onVisionUpload={handleVisionUpload}
                     isVisionUploading={isVisionUploading}
                 />

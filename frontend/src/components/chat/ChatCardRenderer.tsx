@@ -40,7 +40,7 @@ const yuan = (value: number, digits = 0) =>
     `¥${value.toLocaleString('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 
 // ─── 1. Insurance Balance Card ───────────────────────────────────────────────
-// The one "credential" card: a brand-coloured face like the physical insurance card.
+// The one "credential" card: a tactile celadon-pine face like an official e-credential.
 const InsuranceBalanceCard: FC<{ data: Record<string, unknown> }> = ({ data }) => {
     const t = useTextScale();
     const [showBalance, setShowBalance] = useState(true);
@@ -52,47 +52,53 @@ const InsuranceBalanceCard: FC<{ data: Record<string, unknown> }> = ({ data }) =
     const masked = (text: string) => (showBalance ? text : '****');
 
     return (
-        <section className="relative overflow-hidden rounded-card bg-gradient-to-br from-brand-700 to-brand-900 p-5 text-white shadow-raised font-cn animate-rise motion-reduce:animate-none">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
-            <div className="pointer-events-none absolute -right-4 top-16 h-24 w-24 rounded-full bg-white/5" />
+        <section className="relative overflow-hidden rounded-card bg-gradient-to-br from-brand-700 via-brand-800 to-brand-900 p-5 text-white shadow-floating ring-1 ring-inset ring-white/20 font-cn animate-rise motion-reduce:animate-none">
+            {/* Guilloché-inspired subtle credential arcs */}
+            <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-white/15 bg-white/5" aria-hidden="true" />
+            <div className="pointer-events-none absolute -right-6 top-14 h-28 w-28 rounded-full border border-white/10 bg-white/5" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
+
             <div className={`relative flex items-center gap-1.5 text-brand-100 ${t.caption}`}>
-                <ShieldCheck size={14} /> 国家医保电子凭证
-                {updatedAt && <span className="ml-auto tabular-nums">更新于 {updatedAt}</span>}
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 ring-1 ring-inset ring-white/20">
+                    <ShieldCheck size={13} />
+                    <span>国家医保电子凭证</span>
+                </span>
+                {updatedAt && <span className="ml-auto tabular-nums text-brand-100/90">更新于 {updatedAt}</span>}
             </div>
-            <div className={`relative mt-0.5 font-semibold ${t.callout}`}>
+            <div className={`relative mt-2 font-display font-semibold tracking-tight ${t.title}`}>
                 {user?.region ?? '北京市'} · {user?.insurance_type ?? '城镇职工医保'}
             </div>
 
             <div className="relative mt-4 flex items-end justify-between gap-3">
                 <div className="min-w-0">
                     <div className={`flex items-center gap-2 text-brand-100 ${t.caption}`}>
-                        个人账户余额（元）
+                        <span>个人账户余额（元）</span>
                         <button
                             onClick={() => setShowBalance(v => !v)}
                             aria-label={showBalance ? '隐藏金额' : '显示金额'}
                             className="rounded-full p-1 -m-1 hover:text-white transition-colors duration-base"
                         >
-                            {showBalance ? <Eye size={16} /> : <EyeOff size={16} />}
+                            {showBalance ? <Eye size={15} /> : <EyeOff size={15} />}
                         </button>
                     </div>
-                    <div className="mt-1 text-display font-semibold tabular-nums">
+                    <div className="mt-1 text-display font-semibold tracking-tight tabular-nums">
                         {showBalance ? personalAccount.toLocaleString('zh-CN', { minimumFractionDigits: 2 }) : '****.**'}
                     </div>
                 </div>
-                <button className={`shrink-0 flex flex-col items-center gap-1 rounded-control bg-white/15 px-3 py-2 font-semibold ring-1 ring-inset ring-white/25 hover:bg-white/25 active:scale-[0.97] transition duration-fast ${t.caption}`}>
+                <button className={`shrink-0 flex flex-col items-center gap-1 rounded-control bg-white/15 backdrop-blur-sm px-3.5 py-2.5 font-semibold ring-1 ring-inset ring-white/30 hover:bg-white/25 active:scale-[0.97] transition duration-fast ${t.caption}`}>
                     <ScanLine size={20} />
-                    去支付
+                    <span>去支付</span>
                 </button>
             </div>
 
-            <div className="relative mt-4 grid grid-cols-2 gap-2">
+            <div className="relative mt-4 grid grid-cols-2 gap-2.5">
                 {[
                     ['统筹可用', masked(yuan(medicalSavings))],
                     ['上月入账', yuan(lastDeposit, 2)],
                 ].map(([label, value]) => (
-                    <div key={label} className="min-w-0 rounded-control bg-white/10 px-3 py-2">
+                    <div key={label} className="min-w-0 rounded-control bg-white/10 ring-1 ring-inset ring-white/15 px-3 py-2">
                         <div className={`text-brand-100 ${t.caption}`}>{label}</div>
-                        <div className={`font-semibold tabular-nums truncate ${t.body}`}>{value}</div>
+                        <div className={`mt-0.5 font-semibold tabular-nums truncate ${t.body}`}>{value}</div>
                     </div>
                 ))}
             </div>
@@ -113,18 +119,18 @@ const InsuranceExpensesCard: FC<{ data: Record<string, unknown> }> = ({ data }) 
         <ResultCard
             icon={Receipt}
             title="医保消费明细"
-            meta={<span className={`text-ink-600 ${t.caption}`}>近 {(data.period_months as number) ?? 3} 个月</span>}
+            meta={<Badge tone="neutral">近 {(data.period_months as number) ?? 3} 个月</Badge>}
         >
             <div className="grid grid-cols-3 gap-2">
                 <Stat label="总费用" value={yuan(totalAmt)} />
-                <Stat label="自付" value={yuan(totalSelf)} />
-                <Stat label="报销率" value={`${reimbRate}%`} tone="success" />
+                <Stat label="个人自付" value={yuan(totalSelf)} />
+                <Stat label="报销率" value={`${reimbRate}%`} tone="brand" />
             </div>
             {records.length > 0 && (
-                <ul className="divide-y divide-ink-100 max-h-64 overflow-y-auto overscroll-contain -mx-1 px-1">
+                <ul className="divide-y divide-ink-200/60 max-h-64 overflow-y-auto overscroll-contain -mx-1 px-1">
                     {records.map((r, i) => (
                         <li key={i} className="flex items-center gap-3 py-2.5">
-                            <span className="w-9 h-9 rounded-full bg-ink-100 text-ink-600 flex items-center justify-center shrink-0">
+                            <span className="w-9 h-9 rounded-control bg-brand-50/80 text-brand-700 ring-1 ring-inset ring-brand-200/60 flex items-center justify-center shrink-0">
                                 <Building2 size={16} />
                             </span>
                             <div className="flex-1 min-w-0">
@@ -154,14 +160,14 @@ const InsurancePaymentsCard: FC<{ data: Record<string, unknown> }> = ({ data }) 
         <ResultCard
             icon={CalendarCheck}
             title="医保缴费记录"
-            meta={<span className={`text-ink-600 ${t.caption}`}>近 {records.length} 个月</span>}
+            meta={<Badge tone="neutral">近 {records.length} 个月</Badge>}
         >
             <div className="grid grid-cols-2 gap-2">
                 <Stat label="个人累计" value={yuan(totalIndividual)} />
                 <Stat label="单位累计" value={yuan(totalEmployer)} />
             </div>
             {records.length > 0 && (
-                <ul className="divide-y divide-ink-100">
+                <ul className="divide-y divide-ink-200/60">
                     {records.map((r, i) => (
                         <li key={i} className="flex items-center gap-3 py-2.5">
                             <div className="flex-1 min-w-0">
@@ -205,19 +211,19 @@ const InsuranceCrossRegionCard: FC<{ data: Record<string, unknown> }> = ({ data 
             )}
 
             {reimRate && (
-                <div className="rounded-control bg-brand-50 px-3 py-2.5">
+                <div className="rounded-control bg-brand-50/80 ring-1 ring-inset ring-brand-200/70 px-3 py-2.5">
                     <div className={`text-brand-800 ${t.caption}`}>报销比例</div>
-                    <div className={`font-semibold text-brand-900 ${t.body}`}>{reimRate}</div>
+                    <div className={`mt-0.5 font-semibold text-brand-900 ${t.body}`}>{reimRate}</div>
                 </div>
             )}
 
             {hospitals.length > 0 && (
                 <div>
                     <SectionLabel>定点医院（部分）</SectionLabel>
-                    <ul className="divide-y divide-ink-100">
+                    <ul className="divide-y divide-ink-200/60">
                         {hospitals.map((h, i) => (
                             <li key={i} className="flex items-center gap-2 py-2">
-                                <Building2 size={15} className="text-ink-500 shrink-0" />
+                                <Building2 size={15} className="text-brand-700 shrink-0" />
                                 <span className={`flex-1 min-w-0 truncate font-semibold text-ink-900 ${t.body}`}>{h.name}</span>
                                 <Badge tone="brand">{h.level}</Badge>
                                 <Badge>{h.type}</Badge>
@@ -261,13 +267,23 @@ const ClinicRecommendationCard: FC<{ data: Record<string, unknown> }> = ({ data 
             meta={<Badge tone={meta.tone}>{meta.label}</Badge>}
             dataCard="clinic_recommendation"
         >
-            <p className={`text-ink-800 ${t.callout}`}>{summary}</p>
+            <p className={`rounded-control px-3.5 py-2.5 ring-1 ring-inset leading-relaxed ${isEmergency
+                ? 'bg-danger-50/80 text-danger-800 ring-danger-200/80'
+                : 'bg-brand-50/60 text-ink-800 ring-brand-200/60'} ${t.callout}`}
+            >
+                {summary}
+            </p>
             {departments.length > 0 && (
                 <div>
                     <SectionLabel>推荐科室</SectionLabel>
                     <div className="flex flex-wrap gap-2">
                         {departments.map(dept => (
-                            <span key={dept} className={`rounded-full bg-brand-700 px-3 py-1 font-semibold text-white ${t.body}`}>{dept}</span>
+                            <span
+                                key={dept}
+                                className={`rounded-full bg-gradient-to-br from-brand-600 to-brand-800 px-3.5 py-1 font-semibold text-white shadow-raised ring-1 ring-inset ring-white/20 ${t.body}`}
+                            >
+                                {dept}
+                            </span>
                         ))}
                     </div>
                 </div>
@@ -275,12 +291,14 @@ const ClinicRecommendationCard: FC<{ data: Record<string, unknown> }> = ({ data 
             {notes.length > 0 && (
                 <div>
                     <SectionLabel>就诊前注意</SectionLabel>
-                    <ul className={`list-disc pl-5 space-y-0.5 text-ink-700 marker:text-ink-400 ${t.body}`}>
+                    <ul className={`list-disc pl-5 space-y-1 text-ink-700 marker:text-brand-600 ${t.body}`}>
                         {notes.map((note, idx) => <li key={idx}>{note}</li>)}
                     </ul>
                 </div>
             )}
-            <p className={`text-ink-500 ${t.caption}`}>AI 预问诊结果仅供参考，不能代替医生诊断。</p>
+            <p className={`border-t border-ink-200/60 pt-2.5 text-ink-500 ${t.caption}`}>
+                AI 预问诊结果仅供参考，不能代替医生诊断。
+            </p>
         </ResultCard>
     );
 };
@@ -316,29 +334,44 @@ const ReportAnalysisCard: FC<{ data: Record<string, unknown> }> = ({ data }) => 
             {(hospital || date) && (
                 <div className={`-mt-2 text-ink-600 ${t.caption}`}>{[hospital, date].filter(Boolean).join(' · ')}</div>
             )}
-            {summary && <p className={`text-ink-800 ${t.body}`}>{summary}</p>}
+            {summary && (
+                <p className={`rounded-control bg-ink-50/90 ring-1 ring-inset ring-ink-200/65 px-3 py-2.5 text-ink-800 ${t.body}`}>
+                    {summary}
+                </p>
+            )}
             {ordered.length > 0 && (
-                <ul className="divide-y divide-ink-100">
+                <ul className="space-y-2">
                     {ordered.map((f, i) => {
                         const meta = FINDING_META[f.status] ?? FINDING_META.UNKNOWN;
                         const abnormal = f.status === 'HIGH' || f.status === 'LOW';
                         const Arrow = meta.icon;
                         return (
-                            <li key={`${f.name}-${i}`} className="py-2.5">
+                            <li
+                                key={`${f.name}-${i}`}
+                                className={`rounded-control px-3 py-2.5 ring-1 ring-inset ${abnormal
+                                    ? 'bg-warning-50/65 ring-warning-200/80'
+                                    : 'bg-ink-50/55 ring-ink-200/55'}`}
+                            >
                                 <div className="flex items-center gap-3">
                                     <div className="flex-1 min-w-0">
                                         <div className={`font-semibold text-ink-900 ${t.body}`}>
                                             {f.full_name || f.name}
-                                            {f.full_name && f.full_name !== f.name && <span className="font-normal text-ink-500 whitespace-nowrap"> {f.name}</span>}
+                                            {f.full_name && f.full_name !== f.name && (
+                                                <span className="font-normal text-ink-500 whitespace-nowrap"> {f.name}</span>
+                                            )}
                                         </div>
                                         {f.reference && <div className={`text-ink-600 ${t.caption}`}>参考 {f.reference}</div>}
                                     </div>
-                                    <div className={`font-semibold tabular-nums ${abnormal ? 'text-warning-700' : 'text-ink-900'} ${t.body}`}>
+                                    <div className={`font-semibold tabular-nums shrink-0 ${abnormal ? 'text-warning-700' : 'text-ink-900'} ${t.body}`}>
                                         {f.value}{f.unit && <span className={`font-normal text-ink-500 ${t.caption}`}> {f.unit}</span>}
                                     </div>
                                     <Badge tone={meta.tone}>{Arrow && <Arrow size={12} />}{meta.label}</Badge>
                                 </div>
-                                {abnormal && f.clinical_note && <p className={`mt-1 text-ink-700 ${t.caption}`}>{f.clinical_note}</p>}
+                                {abnormal && f.clinical_note && (
+                                    <p className={`mt-1.5 pt-1.5 border-t border-warning-200/60 text-ink-700 ${t.caption}`}>
+                                        {f.clinical_note}
+                                    </p>
+                                )}
                             </li>
                         );
                     })}
@@ -384,13 +417,13 @@ const MedicationCard: FC<{ data: Record<string, unknown> }> = ({ data }) => {
                 </div>
             )}
             {drug.dosage && (
-                <div>
-                    <SectionLabel>用法用量</SectionLabel>
-                    <p className={`text-ink-800 ${t.body}`}>{drug.dosage}</p>
+                <div className="rounded-control bg-ink-50/90 ring-1 ring-inset ring-ink-200/65 px-3 py-2.5">
+                    <div className={`text-ink-600 ${t.caption}`}>用法用量</div>
+                    <p className={`mt-0.5 font-semibold text-ink-900 ${t.body}`}>{drug.dosage}</p>
                 </div>
             )}
             {drug.warnings && drug.warnings.length > 0 && (
-                <div className="rounded-control bg-warning-50 px-3 py-2.5">
+                <div className="rounded-control bg-warning-50/85 ring-1 ring-inset ring-warning-200/80 px-3 py-2.5">
                     <div className={`mb-1 flex items-center gap-1.5 font-semibold text-warning-800 ${t.caption}`}>
                         <AlertTriangle size={14} /> 注意事项
                     </div>
@@ -407,7 +440,11 @@ const MedicationCard: FC<{ data: Record<string, unknown> }> = ({ data }) => {
                     </ul>
                 </div>
             )}
-            {drug.price_range && <div className={`text-ink-600 ${t.caption}`}>参考价格 {drug.price_range}</div>}
+            {drug.price_range && (
+                <div className={`border-t border-ink-200/60 pt-2 text-ink-600 tabular-nums ${t.caption}`}>
+                    参考价格 {drug.price_range}
+                </div>
+            )}
         </ResultCard>
     );
 };
@@ -420,8 +457,8 @@ const PharmacyListCard: FC<{ data: Record<string, unknown> }> = ({ data }) => {
     const tip = data.tip as string | undefined;
 
     return (
-        <ResultCard icon={Store} title="附近药店" meta={location ? <span className={`text-ink-600 ${t.caption}`}>{location}</span> : undefined}>
-            <ul className="divide-y divide-ink-100">
+        <ResultCard icon={Store} title="附近药店" meta={location ? <Badge tone="neutral">{location}</Badge> : undefined}>
+            <ul className="divide-y divide-ink-200/60">
                 {pharmacies.map((p, i) => {
                     const dialable = /\d/.test(p.phone);
                     return (
@@ -433,14 +470,14 @@ const PharmacyListCard: FC<{ data: Record<string, unknown> }> = ({ data }) => {
                                 </div>
                                 <div className={`text-ink-600 truncate ${t.caption}`}>{p.type} · {p.hours}</div>
                             </div>
-                            <div className={`shrink-0 font-semibold text-ink-900 tabular-nums ${t.body}`}>{p.distance}</div>
+                            <div className={`shrink-0 font-semibold text-brand-800 tabular-nums ${t.body}`}>{p.distance}</div>
                             {dialable && (
                                 <a
                                     href={`tel:${p.phone.replace(/[^\d+]/g, '')}`}
                                     aria-label={`拨打${p.name}电话`}
-                                    className="shrink-0 w-9 h-9 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center hover:bg-brand-100 active:scale-[0.94] transition duration-fast"
+                                    className="shrink-0 w-9 h-9 rounded-full bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/80 flex items-center justify-center hover:bg-brand-100 active:scale-[0.94] transition duration-fast"
                                 >
-                                    <Phone size={16} />
+                                    <Phone size={15} />
                                 </a>
                             )}
                         </li>
@@ -491,14 +528,14 @@ const ClinicSummaryCard: FC<{ data: ClinicSummaryData }> = ({ data }) => {
         >
             <div className={`-mt-2 flex flex-wrap justify-between gap-x-3 text-ink-600 ${t.caption}`}>
                 <span>咨询人：{data.consultant || '—'}</span>
-                <span>
+                <span className="tabular-nums">
                     {formatClock(data.ended_at || data.started_at)}
                     {duration && <> · 通话时长 {duration}</>}
                 </span>
             </div>
 
             {flags.length > 0 && (
-                <div className="rounded-control bg-danger-50 px-3 py-2.5">
+                <div className="rounded-control bg-danger-50/90 ring-1 ring-inset ring-danger-200/85 px-3 py-2.5">
                     <div className={`mb-1.5 flex items-center gap-1.5 font-semibold text-danger-700 ${t.caption}`}>
                         <AlertTriangle size={14} /> 通话中识别到的危险信号
                     </div>
@@ -509,18 +546,18 @@ const ClinicSummaryCard: FC<{ data: ClinicSummaryData }> = ({ data }) => {
             )}
 
             {chiefComplaint && (
-                <div>
-                    <SectionLabel>主诉</SectionLabel>
-                    <div className={`font-semibold text-ink-900 ${t.callout}`}>{chiefComplaint}</div>
+                <div className="rounded-control bg-brand-50/65 ring-1 ring-inset ring-brand-200/70 px-3 py-2.5">
+                    <div className={`text-brand-800 ${t.caption}`}>主诉</div>
+                    <div className={`mt-0.5 font-semibold text-ink-900 ${t.callout}`}>{chiefComplaint}</div>
                 </div>
             )}
 
             {facts.length > 0 && (
                 <dl className="grid grid-cols-2 gap-2">
                     {facts.map(fact => (
-                        <div key={fact.field} className="min-w-0 rounded-control bg-ink-50 px-3 py-2">
+                        <div key={fact.field} className="min-w-0 rounded-control bg-ink-50/90 ring-1 ring-inset ring-ink-200/65 px-3 py-2">
                             <dt className={`text-ink-600 ${t.caption}`}>{fact.label}</dt>
-                            <dd className={`font-semibold text-ink-900 ${t.body}`}>{fact.value}</dd>
+                            <dd className={`mt-0.5 font-semibold text-ink-900 ${t.body}`}>{fact.value}</dd>
                         </div>
                     ))}
                 </dl>
@@ -530,24 +567,29 @@ const ClinicSummaryCard: FC<{ data: ClinicSummaryData }> = ({ data }) => {
                 <Note icon={Info}>通话在给出建议前结束，以上只是已收集的要点。可以继续用文字补充。</Note>
             )}
 
-            {data.summary && <p className={`text-ink-800 ${t.callout}`}>{data.summary}</p>}
+            {data.summary && <p className={`text-ink-800 leading-relaxed ${t.callout}`}>{data.summary}</p>}
 
             {(departments.length > 0 || urgency) && (
                 <div className="flex flex-wrap gap-2 items-center">
                     {departments.map(dept => (
-                        <span key={dept} className={`rounded-full bg-brand-700 px-3 py-1 font-semibold text-white ${t.body}`}>{dept}</span>
+                        <span
+                            key={dept}
+                            className={`rounded-full bg-gradient-to-br from-brand-600 to-brand-800 px-3.5 py-1 font-semibold text-white shadow-raised ring-1 ring-inset ring-white/20 ${t.body}`}
+                        >
+                            {dept}
+                        </span>
                     ))}
                     {urgency && <Badge tone={urgency.tone}>{urgency.label}</Badge>}
                 </div>
             )}
 
             {notes.length > 0 && (
-                <ul className={`list-disc pl-5 space-y-0.5 text-ink-700 marker:text-ink-400 ${t.body}`}>
+                <ul className={`list-disc pl-5 space-y-1 text-ink-700 marker:text-brand-600 ${t.body}`}>
                     {notes.map((note, idx) => <li key={idx}>{note}</li>)}
                 </ul>
             )}
 
-            <p className={`border-t border-ink-100 pt-2.5 text-ink-500 ${t.caption}`}>
+            <p className={`border-t border-ink-200/60 pt-2.5 text-ink-500 ${t.caption}`}>
                 {data.disclaimer || 'AI 预问诊结果仅供参考，不构成医疗诊断。'}
             </p>
         </ResultCard>

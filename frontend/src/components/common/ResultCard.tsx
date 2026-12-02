@@ -4,16 +4,13 @@ import type { LucideIcon } from 'lucide-react';
 import { useTextScale } from '../../design/textScale';
 
 /**
- * Building blocks shared by every result card in the chat, so the cards read as
- * one family: a white raised card, an icon tile + title header, stat tiles,
- * tone badges and divided lists. See docs/design-system.md.
+ * Building blocks shared by every result card in the chat, reading as tactile
+ * clinical stationery: warm paper surface, subtle top tone accent, icon tile +
+ * editorial title header, recessed stat tiles, tone badges and clean footnotes.
  */
 
 export type Tone = 'brand' | 'success' | 'warning' | 'danger' | 'neutral';
 
-// success is deliberately quiet: a neutral pill with a green check. A green pill
-// would read like the teal brand chips next to it, and "fine" should not compete
-// with what needs attention (warning / danger).
 const BADGE_TONES: Record<Tone, string> = {
     brand: 'bg-brand-50 text-brand-800 ring-brand-200',
     success: 'bg-ink-50 text-ink-700 ring-ink-200',
@@ -23,11 +20,19 @@ const BADGE_TONES: Record<Tone, string> = {
 };
 
 const ICON_TONES: Record<Tone, string> = {
-    brand: 'bg-brand-50 text-brand-700',
-    success: 'bg-success-50 text-success-700',
-    warning: 'bg-warning-50 text-warning-700',
-    danger: 'bg-danger-50 text-danger-600',
-    neutral: 'bg-ink-100 text-ink-600',
+    brand: 'bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/70',
+    success: 'bg-success-50 text-success-700 ring-1 ring-inset ring-success-100',
+    warning: 'bg-warning-50 text-warning-700 ring-1 ring-inset ring-warning-200/80',
+    danger: 'bg-danger-50 text-danger-600 ring-1 ring-inset ring-danger-200/80',
+    neutral: 'bg-ink-100 text-ink-600 ring-1 ring-inset ring-ink-200/80',
+};
+
+const ACCENT_BAR_TONES: Record<Tone, string> = {
+    brand: 'from-brand-500/75 via-brand-400/40 to-transparent',
+    success: 'from-success-500/70 via-brand-300/30 to-transparent',
+    warning: 'from-warning-500/85 via-warning-300/40 to-transparent',
+    danger: 'from-danger-500/90 via-danger-300/45 to-transparent',
+    neutral: 'from-ink-300/80 via-ink-200/40 to-transparent',
 };
 
 interface ResultCardProps {
@@ -47,13 +52,16 @@ export const ResultCard: FC<ResultCardProps> = ({ icon: Icon, title, meta, tone 
     return (
         <section
             data-card={dataCard}
-            className={`rounded-card bg-white shadow-raised overflow-hidden font-cn animate-rise motion-reduce:animate-none ${alert ? 'ring-2 ring-inset ring-danger-200' : ''}`}
+            className={`relative rounded-card surface-card overflow-hidden font-cn animate-rise motion-reduce:animate-none ${alert
+                ? 'ring-2 ring-inset ring-danger-300'
+                : 'ring-1 ring-inset ring-ink-200/80'}`}
         >
-            <header className="flex items-center gap-2.5 px-4 pt-4 pb-3">
+            <div className={`h-1 w-full bg-gradient-to-r ${alert ? ACCENT_BAR_TONES.danger : ACCENT_BAR_TONES[tone]}`} aria-hidden="true" />
+            <header className="flex items-center gap-2.5 px-4 pt-3.5 pb-3">
                 <span className={`w-9 h-9 rounded-control flex items-center justify-center shrink-0 ${ICON_TONES[tone]}`}>
                     <Icon size={18} />
                 </span>
-                <h3 className={`flex-1 min-w-0 truncate font-semibold text-ink-900 ${t.callout}`}>{title}</h3>
+                <h3 className={`flex-1 min-w-0 truncate font-display font-semibold text-ink-900 ${t.callout}`}>{title}</h3>
                 {meta && <div className="shrink-0">{meta}</div>}
             </header>
             {children && <div className="px-4 pb-4 space-y-3">{children}</div>}
@@ -79,14 +87,14 @@ const VALUE_TONES: Record<Tone, string> = {
     neutral: 'text-ink-900',
 };
 
-/** A labelled number in a soft tile; use in a grid. */
+/** A labelled number in a soft recessed tile; use in a grid. */
 export const Stat: FC<{ label: string; value: ReactNode; sub?: ReactNode; tone?: Tone }> = ({ label, value, sub, tone = 'neutral' }) => {
     const t = useTextScale();
     return (
-        <div className="min-w-0 rounded-control bg-ink-50 px-3 py-2.5">
+        <div className="min-w-0 rounded-control bg-ink-50/90 ring-1 ring-inset ring-ink-200/65 px-3 py-2.5">
             <div className={`text-ink-600 ${t.caption}`}>{label}</div>
-            <div className={`font-semibold tabular-nums truncate ${t.callout} ${VALUE_TONES[tone]}`}>{value}</div>
-            {sub && <div className={`text-ink-600 truncate ${t.caption}`}>{sub}</div>}
+            <div className={`mt-0.5 font-semibold tabular-nums truncate ${t.callout} ${VALUE_TONES[tone]}`}>{value}</div>
+            {sub && <div className={`mt-0.5 text-ink-600 truncate ${t.caption}`}>{sub}</div>}
         </div>
     );
 };
@@ -94,15 +102,20 @@ export const Stat: FC<{ label: string; value: ReactNode; sub?: ReactNode; tone?:
 /** Small section heading inside a card. */
 export const SectionLabel: FC<{ children: ReactNode }> = ({ children }) => {
     const t = useTextScale();
-    return <div className={`mb-1.5 text-ink-600 ${t.caption}`}>{children}</div>;
+    return (
+        <div className={`mb-1.5 flex items-center gap-1.5 font-semibold text-ink-600 ${t.caption}`}>
+            <span className="w-1 h-3 rounded-full bg-brand-400/80 shrink-0" aria-hidden="true" />
+            <span>{children}</span>
+        </div>
+    );
 };
 
 /** A soft footnote: tips, disclaimers. */
 export const Note: FC<{ icon?: LucideIcon; children: ReactNode }> = ({ icon: Icon, children }) => {
     const t = useTextScale();
     return (
-        <p className={`flex gap-2 rounded-control bg-ink-50 px-3 py-2.5 text-ink-700 ${t.caption}`}>
-            {Icon && <Icon size={14} className="mt-0.5 shrink-0 text-ink-500" />}
+        <p className={`flex gap-2 rounded-control bg-ink-50/90 ring-1 ring-inset ring-ink-200/65 px-3 py-2.5 text-ink-700 ${t.caption}`}>
+            {Icon && <Icon size={14} className="mt-0.5 shrink-0 text-brand-700" />}
             <span>{children}</span>
         </p>
     );

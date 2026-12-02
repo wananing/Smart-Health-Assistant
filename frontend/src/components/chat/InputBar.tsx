@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Barcode, FileText, PackageSearch, Phone, Plus, Send, X } from 'lucide-react';
 import { useGlobalStore } from '../../store/GlobalContext';
 import type { VisionScanType } from '../../services/chatService';
@@ -55,7 +55,26 @@ const InputBar: React.FC<InputBarProps> = ({
     const { isElderMode, chatMode, openVoiceCall } = useGlobalStore();
     const [isAttachmentOpen, setIsAttachmentOpen] = useState(false);
     const fileInputRef = useRef<HTMLInputElement>(null);
+    const popoverContainerRef = useRef<HTMLDivElement>(null);
     const selectedScanTypeRef = useRef<VisionScanType>('report');
+
+    useEffect(() => {
+        if (!isAttachmentOpen) return;
+        const onPointerDown = (event: PointerEvent) => {
+            if (popoverContainerRef.current && !popoverContainerRef.current.contains(event.target as Node)) {
+                setIsAttachmentOpen(false);
+            }
+        };
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setIsAttachmentOpen(false);
+        };
+        document.addEventListener('pointerdown', onPointerDown);
+        document.addEventListener('keydown', onKeyDown);
+        return () => {
+            document.removeEventListener('pointerdown', onPointerDown);
+            document.removeEventListener('keydown', onKeyDown);
+        };
+    }, [isAttachmentOpen]);
 
     const handlePickImage = (scanType: VisionScanType) => {
         selectedScanTypeRef.current = scanType;
@@ -71,13 +90,11 @@ const InputBar: React.FC<InputBarProps> = ({
     };
 
     const attachmentOptions = getAttachmentOrder(chatMode).map(scanType => ATTACHMENT_OPTIONS[scanType]);
-    // The voice call is a clinic triage call, so it is only offered where the user
-    // could mean that: the home chat and the clinic. Elsewhere (insurance, pharmacy,
-    // reports) a phone button would start a symptom interview they didn't ask for.
+    // Voice call is a clinic triage call, offered only on the home chat and clinic mode.
     const offerVoiceCall = chatMode === 'general' || chatMode === 'clinic';
 
     return (
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
             <input
                 ref={fileInputRef}
                 type="file"
@@ -86,15 +103,15 @@ const InputBar: React.FC<InputBarProps> = ({
                 className="hidden"
                 onChange={handleFileSelected}
             />
-            <div className="relative shrink-0">
+            <div ref={popoverContainerRef} className="relative shrink-0">
                 {isAttachmentOpen && (
-                    <div className="absolute left-0 bottom-full mb-2 w-60 rounded-card bg-white p-2 shadow-floating animate-rise motion-reduce:animate-none">
-                        <div className="flex items-center justify-between px-2 py-1.5">
-                            <span className={`text-ink-600 ${isElderMode ? 'text-body' : 'text-caption'}`}>图片上传</span>
+                    <div className="absolute left-0 bottom-full mb-2.5 w-64 rounded-card surface-card ring-1 ring-inset ring-ink-200/80 p-2 shadow-floating animate-rise motion-reduce:animate-none">
+                        <div className="flex items-center justify-between px-2.5 py-1.5">
+                            <span className={`font-semibold text-ink-700 ${isElderMode ? 'text-body' : 'text-caption'}`}>拍照与扫码识别</span>
                             <button
                                 type="button"
                                 onClick={() => setIsAttachmentOpen(false)}
-                                className="w-8 h-8 rounded-full flex items-center justify-center text-ink-500 hover:bg-ink-100 hover:text-ink-800 transition-colors duration-base"
+                                className="w-7 h-7 rounded-full flex items-center justify-center text-ink-500 hover:bg-ink-100 hover:text-ink-800 transition-colors duration-base"
                                 aria-label="关闭附件菜单"
                             >
                                 <X size={14} />
@@ -109,9 +126,9 @@ const InputBar: React.FC<InputBarProps> = ({
                                         type="button"
                                         onClick={() => handlePickImage(option.scanType)}
                                         disabled={isVisionUploading}
-                                        className="w-full flex items-center gap-3 rounded-control px-2.5 py-2.5 text-left hover:bg-brand-50 disabled:opacity-50 disabled:hover:bg-transparent transition-colors duration-base"
+                                        className="w-full flex items-center gap-3 rounded-control px-2.5 py-2.5 text-left hover:bg-brand-50 active:scale-[0.99] disabled:opacity-50 disabled:hover:bg-transparent transition duration-fast"
                                     >
-                                        <span className="w-10 h-10 rounded-control bg-brand-50 text-brand-700 flex items-center justify-center shrink-0">
+                                        <span className="w-10 h-10 rounded-control bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/70 flex items-center justify-center shrink-0">
                                             <Icon size={18} />
                                         </span>
                                         <span className="min-w-0">
@@ -128,20 +145,25 @@ const InputBar: React.FC<InputBarProps> = ({
                     type="button"
                     onClick={() => setIsAttachmentOpen(v => !v)}
                     disabled={isVisionUploading}
-                    className={`${isElderMode ? 'w-14 h-14' : 'w-12 h-12'} shrink-0 rounded-full bg-white text-ink-600 ring-1 ring-inset ring-ink-200 flex items-center justify-center hover:text-brand-700 hover:ring-brand-200 active:scale-[0.96] transition duration-fast disabled:opacity-60`}
+                    aria-expanded={isAttachmentOpen}
+                    className={`${isElderMode ? 'w-14 h-14' : 'w-12 h-12'} shrink-0 rounded-full flex items-center justify-center shadow-raised ring-1 ring-inset active:scale-[0.96] transition duration-fast disabled:opacity-60 ${isAttachmentOpen
+                        ? 'bg-brand-50 text-brand-800 ring-brand-300'
+                        : 'bg-white text-ink-700 ring-ink-200/90 hover:text-brand-700 hover:ring-brand-200'}`}
                     aria-label="打开图片上传菜单"
                 >
                     <Plus size={22} className={`transition-transform duration-base ${isAttachmentOpen ? 'rotate-45' : ''}`} />
                 </button>
             </div>
-            <div className="flex-1 relative">
+            <div className="flex-1 min-w-0 relative">
                 <input
                     type="text"
                     value={inputValue}
                     onChange={(e) => setInputValue(e.target.value)}
-                    onKeyPress={(e) => e.key === 'Enter' && onSend()}
-                    placeholder={isElderMode ? "打字提问" : "描述症状、问医保、查报告…"}
-                    className={`w-full rounded-full bg-ink-50 pl-5 pr-14 text-ink-900 placeholder:text-ink-400 ring-1 ring-inset ring-ink-200 focus:outline-none focus:bg-white focus:ring-2 focus:ring-brand-500 transition duration-base ${isElderMode ? 'h-14 text-title' : 'h-12 text-callout'}`}
+                    onKeyDown={(e) => {
+                        if (e.key === 'Enter' && !e.nativeEvent.isComposing) onSend();
+                    }}
+                    placeholder={isElderMode ? '打字提问' : '问症状、查医保、看报告'}
+                    className={`w-full rounded-full bg-white pl-4 text-ink-900 placeholder:text-ink-400 truncate shadow-raised ring-1 ring-inset ring-ink-200/90 focus:outline-none focus:ring-2 focus:ring-brand-600 transition duration-base ${isElderMode ? 'h-14 pr-14 text-title' : 'h-12 pr-12 text-callout'}`}
                 />
                 <button
                     onClick={onSend}
@@ -158,7 +180,7 @@ const InputBar: React.FC<InputBarProps> = ({
                     onClick={openVoiceCall}
                     aria-label="语音问诊通话"
                     title="打电话问诊"
-                    className={`${isElderMode ? 'w-14 h-14' : 'w-12 h-12'} shrink-0 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-raised flex items-center justify-center hover:to-brand-800 active:scale-[0.94] transition duration-fast`}
+                    className={`${isElderMode ? 'w-14 h-14' : 'w-12 h-12'} shrink-0 rounded-full bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-raised ring-1 ring-inset ring-white/25 flex items-center justify-center hover:from-brand-700 hover:to-brand-900 active:scale-[0.94] transition duration-fast`}
                 >
                     <Phone size={isElderMode ? 24 : 20} fill="currentColor" strokeWidth={0} />
                 </button>

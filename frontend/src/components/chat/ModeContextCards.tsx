@@ -1,4 +1,5 @@
 import type { FC } from 'react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import type { ChatCardPayload } from '../../types';
 import { useGlobalStore } from '../../store/GlobalContext';
 
@@ -29,17 +30,25 @@ export const ModeWelcomeCard: FC<WelcomeCardProps> = ({ payload }) => {
     };
 
     return (
-        <div className="rounded-card bg-gradient-to-br from-white to-brand-50/70 p-4 shadow-raised animate-rise motion-reduce:animate-none">
-            <p className={`text-ink-700 ${isElderMode ? 'text-title' : 'text-callout'}`}>{payload.description}</p>
-            <p className={`mt-3 mb-2 text-ink-600 ${isElderMode ? 'text-body' : 'text-caption'}`}>可以这样问</p>
-            <div className="flex flex-wrap gap-2">
+        <div className="relative overflow-hidden rounded-card surface-card ring-1 ring-inset ring-brand-200/70 p-4 animate-rise motion-reduce:animate-none">
+            <div
+                className="pointer-events-none absolute -right-10 -top-10 w-32 h-32 rounded-full bg-gradient-to-br from-brand-100/80 to-transparent"
+                aria-hidden="true"
+            />
+            <p className={`relative text-ink-800 ${isElderMode ? 'text-title' : 'text-callout'}`}>{payload.description}</p>
+            <p className={`relative mt-3.5 mb-2 flex items-center gap-1.5 text-ink-600 ${isElderMode ? 'text-body' : 'text-caption'}`}>
+                <Sparkles size={13} className="text-brand-600 shrink-0" />
+                <span>常用咨询快捷指令</span>
+            </p>
+            <div className="relative flex flex-wrap gap-2">
                 {chips.map((chip) => (
                     <button
                         key={chip}
                         onClick={() => handleChip(chip)}
-                        className={`rounded-full bg-white px-3.5 text-brand-800 ring-1 ring-inset ring-brand-200 hover:bg-brand-50 active:scale-[0.98] transition duration-fast ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'}`}
+                        className={`group inline-flex items-center gap-1 rounded-full bg-brand-50/70 pl-3.5 pr-2.5 text-brand-800 ring-1 ring-inset ring-brand-200/85 hover:bg-brand-100/80 active:scale-[0.98] transition duration-fast ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'}`}
                     >
-                        {chip}
+                        <span>{chip}</span>
+                        <ArrowUpRight size={13} className="text-brand-600/70 group-hover:text-brand-800 transition-colors duration-fast shrink-0" />
                     </button>
                 ))}
             </div>
@@ -60,11 +69,11 @@ export const ModeExitCard: FC<ExitCardProps> = ({ payload }) => {
     return (
         <div className="flex flex-col items-center py-2 w-full animate-rise motion-reduce:animate-none">
             <div className="flex items-center gap-3 w-full">
-                <div className="flex-1 h-px bg-ink-200" />
-                <span className={`rounded-full bg-white/90 px-3 py-1 text-ink-600 shadow-raised ${isElderMode ? 'text-body' : 'text-caption'}`}>
+                <div className="flex-1 h-px bg-gradient-to-r from-transparent to-ink-200" />
+                <span className={`rounded-full bg-white/95 px-3.5 py-1 text-ink-600 shadow-raised ring-1 ring-inset ring-ink-200/80 ${isElderMode ? 'text-body' : 'text-caption'}`}>
                     {payload.title}
                 </span>
-                <div className="flex-1 h-px bg-ink-200" />
+                <div className="flex-1 h-px bg-gradient-to-l from-transparent to-ink-200" />
             </div>
             {payload.summary && (
                 <p className={`mt-1.5 text-center text-ink-500 ${isElderMode ? 'text-body' : 'text-caption'}`}>{payload.summary}</p>
