@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-tests:
+    name: Backend Unit & Voice Contract Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      UV_DEFAULT_INDEX: https://pypi.org/simple
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+
+      - name: Install Python 3.13 & dependencies
+        run: |
+          uv python install 3.13
+          uv sync --frozen
+
+      - name: Run deterministic backend test suite
+        run: |
+          uv run python -m unittest \
+            test_llm.py test_vision.py test_main_config.py test_observability.py test_evals.py \
+            test_clinic_graph.py test_graph_build.py test_handoff.py test_cards.py test_skill_tools.py \
+            test_voice_protocol.py test_voice_providers.py test_voice_render.py test_voice_gateway.py \
+            test_voice_clinic.py test_voice_volc_protocol.py test_voice_runs.py test_voice_contract.py
+
+  frontend-checks:
+    name: Frontend Lint, Build & Playwright Voice E2E
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint and type-checked build
+        run: |
+          npm run lint
+          npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run voice clinic E2E & wire-contract suite
+        run: |
+          node mock_voice_server.cjs &
+          MOCK_PID=$!
+          VITE_VOICE_WS_URL=ws://localhost:8765/api/voice npx vite --host localhost --port 5173 --strictPort &
+          VITE_PID=$!
+          trap "kill $MOCK_PID $VITE_PID 2>/dev/null || true" EXIT
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:5173 >/dev/null && curl -sf http://localhost:8765/stats >/dev/null; then
+              break
+            fi
+            sleep 0.5
+          done
+          node test_voice.cjs

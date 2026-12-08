@@ -1,0 +1,37 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      CHECKPOINTER: ${CHECKPOINTER:-sqlite}
+      CHECKPOINT_DB_PATH: /data/checkpoints.sqlite
+      CHROMA_PERSIST_DIR: /data/chroma_db
+      HF_HOME: /data/hf_cache
+      ASR_PROVIDER: ${ASR_PROVIDER:-fake}
+      TTS_PROVIDER: ${TTS_PROVIDER:-fake}
+    volumes:
+      - backend_data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+        VITE_VOICE_WS_URL: ${VITE_VOICE_WS_URL:-ws://localhost:8000/api/voice}
+        VITE_DEMO_MODE: ${VITE_DEMO_MODE:-false}
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:

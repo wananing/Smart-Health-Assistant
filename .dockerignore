@@ -1,0 +1,16 @@
+.git
+.github
+.agent
+.claude
+.venv
+**/__pycache__
+**/*.pyc
+**/node_modules
+frontend/dist
+frontend/review_screenshots
+backend/.venv
+backend/.env
+backend/rag/chroma_db
+backend/rag/faiss_index
+backend/*.sqlite*
+docs/images
