@@ -13,7 +13,7 @@ concurrency:
 jobs:
   backend-tests:
     name: Backend Unit & Voice Contract Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: backend
@@ -43,7 +43,7 @@ jobs:
 
   frontend-checks:
     name: Frontend Lint, Build & Playwright Voice E2E
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: frontend
