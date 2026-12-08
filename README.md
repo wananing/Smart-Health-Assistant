@@ -2,7 +2,21 @@
 
 # 🏥 大健康智能助手 (Smart Health Assistant)
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-免_Key_在线交互体验-1b543b?style=flat&logo=googlechrome&logoColor=white)](https://wananing.github.io/Smart-Health-Assistant/)
+[![CI](https://github.com/wananing/Smart-Health-Assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/wananing/Smart-Health-Assistant/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/wananing/Smart-Health-Assistant)](https://github.com/wananing/Smart-Health-Assistant/releases/latest)
+[![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](backend/pyproject.toml)
+[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111)](frontend/package.json)
+[![LangGraph](https://img.shields.io/badge/LangGraph-1.0+-1C3C3C?logo=langchain&logoColor=white)](backend/agents/graph.py)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 > 🚀 **开源版 医疗/医保 多智能体对话系统 + 实时语音 Agent** —— 对标国内头部平台（如蚂蚁阿福、支付宝健康管家等）的 AI 健康助手落地架构。
+>
+> 👉 **[立即体验交互 Demo（免部署、免 API Key）](https://wananing.github.io/Smart-Health-Assistant/)** · 本地亦可访问 `http://localhost:5173/?demo=1` 秒级试玩全流程卡片与语音问诊界面。
+
+<p align="center">
+  <img src="docs/images/hero_demo.gif" width="820" alt="双机同屏演示：左侧多智能体路由与流式医保/检验卡片，右侧开放麦实时语音问诊与复述核对">
+</p>
 
 基于 **LangGraph + FastAPI + React** 的完整 AI 多智能体全栈参考实现。不只是一个聊天机器人，而是深度融合了**流式工具调用**、**结构化 UI 卡片**与**实时语音通话**的智能分发引擎。
 
@@ -197,9 +211,27 @@ flowchart LR
 
 ## 🚀 快速开始
 
+### 方式一：零配置在线 / 本地交互演示（无需后端与 API Key）
+
+- **在线直接试玩**：打开 **[Live Interactive Demo](https://wananing.github.io/Smart-Health-Assistant/)**（推荐在手机或浏览器手机模拟器下体验），可直接体验多智能体流式推理卡片、多轮预问诊追问、图片识别流程及实时语音问诊界面。
+- **本地纯前端演示**：`cd frontend && npm install && npm run dev`，浏览器访问 `http://localhost:5173/?demo=1`。
+
+### 方式二：Docker Compose 一键拉起全栈服务
+
+```bash
+cp backend/.env.example backend/.env
+# 编辑 backend/.env 填入任一兼容模型（ARK / DeepSeek / 通义千问 / 智谱 / OpenAI）的 API Key
+
+docker compose up --build
+```
+
+首次启动会自动构建本地 RAG 向量索引并持久化到 Docker Volume；完成后浏览器访问 `http://localhost:5173`（后端 API 位于 `http://localhost:8000`）。
+
+### 方式三：本地源码开发
+
 本项目分为前端（React + TypeScript）和后端（Python FastAPI）两部分。
 
-### 1. 后端服务 (Backend)
+#### 1. 后端服务 (Backend)
 
 后端以 Python 编写，推荐使用 `uv` 进行环境管理。
 
@@ -221,7 +253,7 @@ uv run python -m rag.ingest
 uv run uvicorn main:app --reload --port 8000
 ```
 
-### 2. 前端服务 (Frontend)
+#### 2. 前端服务 (Frontend)
 
 ```bash
 cd frontend
@@ -235,7 +267,7 @@ npm run dev
 
 启动完成后，在浏览器中访问 http://localhost:5173。切换设备模拟为手机视图（iPhone 13 等）以获得最佳体感。
 
-### 3. 开启语音问诊（可选）
+#### 3. 开启语音问诊（可选）
 
 在 `backend/.env` 中配置语音服务商，重启后端后点击输入栏旁的 📞 即可通话：
 

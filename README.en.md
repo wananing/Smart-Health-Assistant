@@ -1,13 +1,22 @@
 # Smart Health Assistant
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_in_Browser_(No_API_Key)-1b543b?style=flat&logo=googlechrome&logoColor=white)](https://wananing.github.io/Smart-Health-Assistant/)
+[![CI](https://github.com/wananing/Smart-Health-Assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/wananing/Smart-Health-Assistant/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/wananing/Smart-Health-Assistant)](https://github.com/wananing/Smart-Health-Assistant/releases/latest)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](backend/pyproject.toml)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111)](frontend/package.json)
+[![LangGraph](https://img.shields.io/badge/LangGraph-1.0+-1C3C3C?logo=langchain&logoColor=white)](backend/agents/graph.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **English** | [简体中文](README.md)
 
 Smart Health Assistant is a privacy-aware, mobile-first reference application for building multimodal health AI experiences — including a **realtime voice agent**. Inspired by products such as Ant Afu, it combines LangGraph orchestration, a FastAPI streaming backend, and a React client with structured, server-driven UI cards.
+
+> 👉 **[Try the Live Interactive Demo](https://wananing.github.io/Smart-Health-Assistant/)** — explore streaming UI cards, multi-turn triage, and the realtime voice consultation flow directly in your browser with zero setup and no API keys (or open `http://localhost:5173/?demo=1` locally).
+
+<p align="center">
+  <img src="docs/images/hero_demo.gif" width="820" alt="Dual-phone demo: multi-agent streaming UI cards on the left, open-mic realtime voice consultation on the right">
+</p>
 
 The project demonstrates multi-agent routing, a phone-call style **realtime voice consultation** (open mic, barge-in, live captions), hybrid RAG, pluggable Agent Skills, direct vision-model input for medical reports and medicine packaging, OpenTelemetry tracing, and regression evaluation.
 
@@ -168,7 +177,25 @@ Every SSE stream starts with a `session` event carrying the server-side `thread_
 
 ## Quick Start
 
-### Prerequisites
+### Option A: Zero-Key Interactive Demo
+
+- **In your browser**: Open the **[Live Interactive Demo](https://wananing.github.io/Smart-Health-Assistant/)** (best viewed in a mobile viewport) to test streaming cards, multi-turn clinic triage, and the simulated voice call screen immediately.
+- **Locally without the backend**: run `cd frontend && npm ci && npm run dev`, then open `http://localhost:5173/?demo=1`.
+
+### Option B: One-Command Docker Compose
+
+```bash
+cp backend/.env.example backend/.env
+# Set LLM_PROVIDER and its API key in backend/.env
+
+docker compose up --build
+```
+
+On first boot the backend container builds the local RAG index automatically and persists it in a Docker volume. Open `http://localhost:5173` (backend API on `http://localhost:8000`).
+
+### Option C: Local Development
+
+#### Prerequisites
 
 - Python `3.13`
 - [`uv`](https://docs.astral.sh/uv/)
@@ -176,7 +203,7 @@ Every SSE stream starts with a `session` event carrying the server-side `thread_
 - An API key for a supported chat model
 - Docker with Compose, only if you want local Jaeger tracing
 
-### 1. Clone and configure the backend
+#### 1. Clone and configure the backend
 
 ```bash
 git clone https://github.com/wananing/Smart-Health-Assistant.git
@@ -203,7 +230,7 @@ uv run uvicorn main:app --reload --port 8000
 
 The API is available at `http://localhost:8000`; health checks use `GET /health`.
 
-### 2. Start the frontend
+#### 2. Start the frontend
 
 In a second terminal:
 
@@ -215,7 +242,7 @@ npm run dev
 
 Open `http://localhost:5173`. Use a mobile browser viewport for the intended layout.
 
-### 3. Enable voice consultation (optional)
+#### 3. Enable voice consultation (optional)
 
 Configure a speech provider in `backend/.env` and restart the backend; then tap 📞 next to the input:
 
