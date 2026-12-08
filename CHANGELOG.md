@@ -4,6 +4,27 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.6.0]
+
+### 新增
+
+- **纯静态交互演示模式（Demo Mode）**：新增 `frontend/src/services/demoService.ts`，支持通过构建参数 `VITE_DEMO_MODE=true` 或 URL 查询参数 `?demo=1` 开启免后端、免 API Key 的合成数据演示环境。覆盖流式推理步骤、多轮预问诊追问与分诊建议、医保凭证与明细查询、化验单解读、药品与附近药店卡片、图片上传识别模拟，以及无需麦克风权限的浏览器内语音问诊交互流程。
+- **GitHub Actions CI 与 Pages 自动部署**：新增 `.github/workflows/ci.yml`（运行后端 260 项确定性单测、前端 ESLint / TypeScript 构建与 68 项 Playwright 语音契约测试）与 `.github/workflows/pages.yml`（推送 `main` 时自动构建并部署静态交互演示页至 GitHub Pages）。
+- **容器化一键启动**：新增 `backend/Dockerfile`、`frontend/Dockerfile`、`frontend/nginx.conf`（支持 SSE 流式透传与 `/api/voice` WebSocket 升级代理）、`.dockerignore` 与根目录 `docker-compose.yml`；首次启动自动初始化本地 RAG 向量库并持久化至 Docker Volume。
+- **健康小目标打卡交互**：`HabitList` 与 `HabitRow` 支持点击切换每日打卡完成状态，实时联动进度条与完成计数。
+
+### 变更
+
+- **全站视觉体系与排版升级**：更新 `frontend/src/design/tokens.ts` 与 `frontend/docs/design-system.md`，采用青瓷松翠（`brand`）与宣纸暖石（`ink`）语义色阶，新增衬线展示字族 `font-display` 搭配无衬线正文 `font-cn`；桌面宽屏下由 `MobileWrapper` 提供圆角手机外框与柔和展台背景。
+- **业务卡片与对话流精修**：`ResultCard` 增加顶部语义色带与内描边；精修国家医保电子凭证卡面层次；`ReportAnalysisCard` 对异常化验指标采用琥珀暖底独立分组高亮；优化对话气泡、思考推理胶囊、专科模式顶栏及横向胶囊栏渐隐过渡。
+- **文档与媒体资源**：更新中英文 `README.md` / `README.en.md`（补充徽章、在线体验入口、双机同屏演示动图 `docs/images/hero_demo.gif` 及 Docker 启动说明），并按新界面重新采集全部 15 张移动端与语音通话截图。
+
+### 修复
+
+- 修复长辈模式下首页首屏模块固定在滚动容器外导致对话可视区过窄、底部消息被悬浮输入栏遮挡的问题。
+- 修复窄屏手机视口下底部输入框占位文案半字裁切问题，补充中文输入法 `isComposing` 回车保护，并支持点击外部空白或按 `Esc` 关闭拍照上传菜单。
+- 修复 `index.html` 语言标记为 `en` 导致的汉字异体字形回退问题（改为 `zh-CN` 并启用 `viewport-fit=cover`）。
+
 ## [0.5.0]
 
 ### 新增
