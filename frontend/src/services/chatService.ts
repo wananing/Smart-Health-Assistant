@@ -1,5 +1,9 @@
 import type { ChatMessage, AgentStep, ChatMode, ChatCardPayload, ThreadId } from '../types';
 import { dispatchStreamEvent, type StreamEvent } from './streamEvents';
+import { isDemoMode, streamDemoChat, streamDemoVisionChat } from './demoService';
+
+const API_BASE_URL: string =
+    (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/+$/, '') || 'http://localhost:8000';
 
 export interface ChatServiceOptions {
     onChunk: (text: string) => void;
@@ -85,6 +89,11 @@ export const streamChat = async (
     chatMode: ChatMode = 'general',
     threadId?: ThreadId | null
 ) => {
+    if (isDemoMode()) {
+        await streamDemoChat(messages, options, userInfo, chatMode, threadId);
+        return;
+    }
+
     try {
         // With a thread_id the backend checkpointer owns the history and only
         // needs the newest user message; without one it replays everything.
@@ -99,7 +108,7 @@ export const streamChat = async (
             thread_id: threadId ?? null
         };
 
-        const response = await fetch('http://localhost:8000/api/chat', {
+        const response = await fetch(`${API_BASE_URL}/api/chat`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
@@ -126,6 +135,11 @@ export const streamVisionChat = async (
     userInfo?: UserInfoPayload,
     threadId?: ThreadId | null
 ) => {
+    if (isDemoMode()) {
+        await streamDemoVisionChat(file, scanType, messages, options, userInfo, threadId);
+        return;
+    }
+
     try {
         const outbound = threadId ? messages.slice(-1) : messages;
         const formData = new FormData();
@@ -138,7 +152,7 @@ export const streamVisionChat = async (
             content: msg.text
         }))));
 
-        const response = await fetch('http://localhost:8000/api/vision-chat', {
+        const response = await fetch(`${API_BASE_URL}/api/vision-chat`, {
             method: 'POST',
             body: formData
         });

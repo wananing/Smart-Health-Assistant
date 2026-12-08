@@ -3,6 +3,7 @@ import { createContext, useContext, useState, useCallback, useRef, type ReactNod
 import type { ChatMode, ChatMessage, ChatCardPayload, ThreadId } from '../types';
 import { USER_NAME } from '../data/mockData';
 import { hasVoiceConsent, primeVoiceCall, releaseVoiceCall } from '../services/voiceService';
+import { isDemoMode } from '../services/demoService';
 
 /** What a finished voice call hands back to the text chat */
 export interface VoiceCallRecord {
@@ -98,7 +99,7 @@ export const GlobalProvider = ({ children }: { children: ReactNode }) => {
     const openVoiceCall = useCallback(() => {
         // Without consent the call screen shows the notice first, and its
         // "agree" tap is the gesture that primes audio instead.
-        if (hasVoiceConsent()) primeVoiceCall();
+        if (!isDemoMode() && hasVoiceConsent()) primeVoiceCall();
         setIsVoiceCallOpen(true);
     }, []);
 

@@ -7,6 +7,7 @@ import {
     VoiceCall, hasVoiceConsent, primeVoiceCall, releaseVoiceCall, rememberVoiceConsent,
     type SpokenSentence, type VoiceConnection, type VoiceLocalFailure,
 } from '../../services/voiceService';
+import { DemoVoiceCall, isDemoMode } from '../../services/demoService';
 import type {
     ChatCardPayload, ChatMessage, ChatMode, ClinicRecommendationData, SymptomFactField, SymptomFacts,
     ThreadId, VoiceCaption, VoiceInterruptKind, VoiceServerState,
@@ -119,7 +120,7 @@ const VoiceCallScreen = () => {
     const [unseen, setUnseen] = useState(false);
     const [ending, setEnding] = useState(false);
 
-    const callRef = useRef<VoiceCall | null>(null);
+    const callRef = useRef<VoiceCall | DemoVoiceCall | null>(null);
     const captionsRef = useRef<VoiceCaption[]>([]);
     const summaryRef = useRef<ChatCardPayload | null>(null);
     const threadRef = useRef<ThreadId | null>(initial.threadId);
@@ -185,7 +186,8 @@ const VoiceCallScreen = () => {
     useEffect(() => {
         if (!consented) return;
         const markUnseen = () => { if (!sheetOpenRef.current) setUnseen(true); };
-        const call = new VoiceCall({
+        const CallImpl = isDemoMode() ? DemoVoiceCall : VoiceCall;
+        const call = new CallImpl({
             onSession: (id) => {
                 threadRef.current = id;
                 sessionGenRef.current += 1;
@@ -328,7 +330,7 @@ const VoiceCallScreen = () => {
 
     const handleAccept = () => {
         // This tap is the user gesture: unlock playback and ask for the mic now.
-        primeVoiceCall();
+        if (!isDemoMode()) primeVoiceCall();
         rememberVoiceConsent();
         setConsented(true);
     };
@@ -336,7 +338,7 @@ const VoiceCallScreen = () => {
     const handleRetry = () => {
         // A fresh gesture, so a denied or failed mic request can be asked again.
         releaseVoiceCall();
-        primeVoiceCall();
+        if (!isDemoMode()) primeVoiceCall();
         setFailure(null);
         setConnection('connecting');
         setAttempt(n => n + 1);

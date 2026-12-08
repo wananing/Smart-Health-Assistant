@@ -3,6 +3,7 @@ import { useGlobalStore } from '../../store/GlobalContext';
 import GlobalChatView from '../../components/chat/GlobalChatView';
 import ChatModeHeader from '../../components/chat/ChatModeHeader';
 import SuggestionScroller from '../../components/chat/SuggestionScroller';
+import { isDemoMode } from '../../services/demoService';
 
 const STEP_GOAL_PERCENT = 85;
 const RING_CIRCUMFERENCE = 2 * Math.PI * 16;
@@ -10,6 +11,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * 16;
 const HomeScreen = () => {
     const { isElderMode, setIsElderMode, chatMode, setChatMode, messages, openVoiceCall } = useGlobalStore();
     const isIdle = messages.length <= 1 && chatMode === 'general';
+    const demoActive = isDemoMode();
 
     const sendStarter = (text: string) => {
         window.dispatchEvent(new CustomEvent('chat:send', { detail: text }));
@@ -28,9 +30,16 @@ const HomeScreen = () => {
                         <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-success-500 ring-2 ring-ink-50" />
                     </div>
                     <div className="min-w-0">
-                        <h1 className={`font-display font-semibold tracking-tight text-ink-900 truncate ${isElderMode ? 'text-title' : 'text-callout'}`}>
-                            大健康 AI 助手
-                        </h1>
+                        <div className="flex items-center gap-1.5 min-w-0">
+                            <h1 className={`font-display font-semibold tracking-tight text-ink-900 truncate ${isElderMode ? 'text-title' : 'text-callout'}`}>
+                                大健康 AI 助手
+                            </h1>
+                            {demoActive && (
+                                <span className="shrink-0 rounded-full bg-brand-50 px-2 py-0.5 text-caption font-semibold text-brand-800 ring-1 ring-inset ring-brand-200">
+                                    演示
+                                </span>
+                            )}
+                        </div>
                         <p className={`flex items-center gap-1.5 whitespace-nowrap text-ink-600 ${isElderMode ? 'text-body' : 'text-caption'}`}>
                             <span className="truncate">在线 · 全科健康伴侣</span>
                         </p>
