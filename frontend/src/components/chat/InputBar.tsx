@@ -1,7 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Barcode, FileText, PackageSearch, Phone, Plus, Send, X } from 'lucide-react';
+import { Phone, Plus, Send, X } from 'lucide-react';
 import { useGlobalStore } from '../../store/GlobalContext';
 import type { VisionScanType } from '../../services/chatService';
+import {
+    DrugBoxDuotoneIcon,
+    ReportScanDuotoneIcon,
+    TraceCodeDuotoneIcon,
+} from '../icons/CustomIcons';
 
 interface AttachmentOption {
     scanType: VisionScanType;
@@ -15,19 +20,19 @@ const ATTACHMENT_OPTIONS: Record<VisionScanType, AttachmentOption> = {
         scanType: 'report',
         label: '拍报告',
         description: '上传检查/检验单',
-        icon: FileText,
+        icon: ReportScanDuotoneIcon,
     },
     drug_box: {
         scanType: 'drug_box',
         label: '拍药盒',
         description: '识别药品包装',
-        icon: PackageSearch,
+        icon: DrugBoxDuotoneIcon,
     },
     trace_code: {
         scanType: 'trace_code',
         label: '扫追溯码',
-        description: '识别追溯信息',
-        icon: Barcode,
+        description: '核验电子监管码',
+        icon: TraceCodeDuotoneIcon,
     },
 };
 

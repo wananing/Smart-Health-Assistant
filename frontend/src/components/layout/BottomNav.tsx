@@ -209,7 +209,7 @@ const BottomNav = () => {
     };
 
     return (
-        <footer className="absolute bottom-0 left-0 w-full z-40 font-cn rounded-t-card bg-ink-50/92 backdrop-blur-xl ring-1 ring-inset ring-white/80 shadow-docked pt-2.5 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
+        <footer className="absolute bottom-0 left-0 w-full z-40 font-cn rounded-t-card surface-glass border-t border-white/80 shadow-docked pt-2.5 pb-[max(env(safe-area-inset-bottom),0.75rem)]">
             {/* Module shortcuts — switch chatMode context with soft right-edge scroll fade */}
             <nav className="flex gap-2 overflow-x-auto scrollbar-hide mask-fade-right pl-4 pr-8 pb-2.5" aria-label="功能入口">
                 {MODULES.map((mod) => {
@@ -220,10 +220,10 @@ const BottomNav = () => {
                             onClick={() => enterChatMode(mod.id)}
                             aria-current={active ? 'page' : undefined}
                             className={`shrink-0 flex items-center gap-1.5 rounded-full pl-3 pr-3.5 whitespace-nowrap active:scale-[0.97] transition duration-fast ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'} ${active
-                                ? 'bg-brand-700 text-white font-semibold shadow-raised ring-1 ring-inset ring-white/20'
-                                : 'bg-white/95 text-ink-800 shadow-raised ring-1 ring-inset ring-ink-200/85 hover:bg-brand-50 hover:text-brand-800 hover:ring-brand-200'}`}
+                                ? 'bg-gradient-to-br from-brand-600 to-brand-800 text-white font-semibold shadow-raised ring-1 ring-inset ring-white/25'
+                                : 'bg-white/95 text-ink-800 shadow-raised ring-1 ring-inset ring-ink-200/80 hover:bg-brand-50 hover:text-brand-800 hover:ring-brand-200'}`}
                         >
-                            <mod.icon size={isElderMode ? 20 : 16} className={active ? 'text-brand-100' : 'text-brand-700'} />
+                            <mod.icon size={isElderMode ? 20 : 17} className={active ? 'text-white' : 'text-brand-700'} />
                             {mod.name}
                         </button>
                     );

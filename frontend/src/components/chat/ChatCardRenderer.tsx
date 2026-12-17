@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import type { FC } from 'react';
 import {
-    Stethoscope, ShieldCheck, Eye, EyeOff, ScanLine, FileText, Receipt, CalendarCheck,
-    MapPin, Building2, ArrowRight, ClipboardList, Pill, Store, Phone, Info, AlertTriangle,
-    ArrowUp, ArrowDown,
+    Eye, EyeOff, QrCode, Receipt, CalendarCheck,
+    MapPin, Building2, ArrowRight, ClipboardList, Phone, Info, AlertTriangle,
+    ArrowUp, ArrowDown, ChevronUp,
 } from 'lucide-react';
 import type { ChatCardPayload, ClinicSummaryData } from '../../types';
 import { ModeWelcomeCard, ModeExitCard } from './ModeContextCards';
@@ -11,6 +11,14 @@ import SensitiveImagePreview from '../common/SensitiveImagePreview';
 import { Badge, Note, ResultCard, SectionLabel, Stat } from '../common/ResultCard';
 import type { Tone } from '../common/ResultCard';
 import { useTextScale } from '../../design/textScale';
+import { USER_NAME } from '../../data/mockData';
+import {
+    CapsuleDuotoneIcon,
+    ClinicDuotoneIcon,
+    PharmacyStoreDuotoneIcon,
+    ReportScanDuotoneIcon,
+    ShieldCardDuotoneIcon,
+} from '../icons/CustomIcons';
 
 // ─── shared sub-types ───────────────────────────────────────────────────────
 interface InsuranceUser { name?: string; region?: string; insurance_type?: string; }
@@ -40,11 +48,30 @@ const yuan = (value: number, digits = 0) =>
     `¥${value.toLocaleString('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 
 // ─── 1. Insurance Balance Card ───────────────────────────────────────────────
-// The one "credential" card: a tactile celadon-pine face like an official e-credential.
+// Flagship holographic emerald e-credential with expandable barcode + dynamic QR code.
+const BARCODE_WIDTHS = [2, 1, 3, 1, 2, 2, 1, 3, 2, 1, 1, 3, 2, 1, 2, 3, 1, 2, 1, 3, 2, 1, 2, 2];
+const QR_CELLS = [
+    '1111101011111',
+    '1000100110001',
+    '1011101010111',
+    '1011100110111',
+    '1000101110001',
+    '1111100011111',
+    '0010111010100',
+    '1111101101011',
+    '1000100011100',
+    '1011101100111',
+    '1011101011010',
+    '1000100101101',
+    '1111101010111',
+];
+
 const InsuranceBalanceCard: FC<{ data: Record<string, unknown> }> = ({ data }) => {
     const t = useTextScale();
     const [showBalance, setShowBalance] = useState(true);
+    const [showQrCode, setShowQrCode] = useState(false);
     const user = data.user as InsuranceUser | undefined;
+    const holderName = user?.name && user.name !== '用户' ? user.name : USER_NAME;
     const personalAccount = (data.personal_account as number) ?? 2458.32;
     const medicalSavings = (data.medical_savings as number) ?? 12800.00;
     const lastDeposit = (data.last_month_deposit as number) ?? 320.00;
@@ -52,21 +79,31 @@ const InsuranceBalanceCard: FC<{ data: Record<string, unknown> }> = ({ data }) =
     const masked = (text: string) => (showBalance ? text : '****');
 
     return (
-        <section className="relative overflow-hidden rounded-card bg-gradient-to-br from-brand-700 via-brand-800 to-brand-900 p-5 text-white shadow-floating ring-1 ring-inset ring-white/20 font-cn animate-rise motion-reduce:animate-none">
-            {/* Guilloché-inspired subtle credential arcs */}
-            <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border border-white/15 bg-white/5" aria-hidden="true" />
-            <div className="pointer-events-none absolute -right-6 top-14 h-28 w-28 rounded-full border border-white/10 bg-white/5" aria-hidden="true" />
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" aria-hidden="true" />
+        <section className="relative overflow-hidden rounded-card bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 p-5 text-white shadow-floating ring-1 ring-inset ring-white/25 font-cn animate-rise motion-reduce:animate-none">
+            {/* Guilloché-inspired holographic credential arcs */}
+            <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full border border-white/15 bg-white/[0.06]" aria-hidden="true" />
+            <div className="pointer-events-none absolute -right-4 top-16 h-28 w-28 rounded-full border border-white/10 bg-white/[0.04]" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" aria-hidden="true" />
 
             <div className={`relative flex items-center gap-1.5 text-brand-100 ${t.caption}`}>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 ring-1 ring-inset ring-white/20">
-                    <ShieldCheck size={13} />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 font-medium text-white ring-1 ring-inset ring-white/25">
+                    <ShieldCardDuotoneIcon size={14} />
                     <span>国家医保电子凭证</span>
                 </span>
-                {updatedAt && <span className="ml-auto tabular-nums text-brand-100/90">更新于 {updatedAt}</span>}
+                <span className="inline-flex items-center gap-1 rounded-full bg-brand-400/20 px-2 py-0.5 text-caption font-medium text-brand-50 ring-1 ring-inset ring-white/15">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-300" />
+                    参保正常
+                </span>
+                {updatedAt && <span className="ml-auto tabular-nums text-brand-100/85">{updatedAt}</span>}
             </div>
-            <div className={`relative mt-2 font-display font-semibold tracking-tight ${t.title}`}>
-                {user?.region ?? '北京市'} · {user?.insurance_type ?? '城镇职工医保'}
+
+            <div className="relative mt-2.5 flex items-baseline justify-between gap-2">
+                <div className={`font-display font-semibold tracking-tight ${t.title}`}>
+                    {user?.region ?? '北京市'} · {user?.insurance_type ?? '城镇职工医保'}
+                </div>
+            </div>
+            <div className={`relative mt-0.5 text-brand-100/90 tabular-nums ${t.caption}`}>
+                持卡人：{holderName} · 110108********2918
             </div>
 
             <div className="relative mt-4 flex items-end justify-between gap-3">
@@ -74,6 +111,7 @@ const InsuranceBalanceCard: FC<{ data: Record<string, unknown> }> = ({ data }) =
                     <div className={`flex items-center gap-2 text-brand-100 ${t.caption}`}>
                         <span>个人账户余额（元）</span>
                         <button
+                            type="button"
                             onClick={() => setShowBalance(v => !v)}
                             aria-label={showBalance ? '隐藏金额' : '显示金额'}
                             className="rounded-full p-1 -m-1 hover:text-white transition-colors duration-base"
@@ -85,16 +123,63 @@ const InsuranceBalanceCard: FC<{ data: Record<string, unknown> }> = ({ data }) =
                         {showBalance ? personalAccount.toLocaleString('zh-CN', { minimumFractionDigits: 2 }) : '****.**'}
                     </div>
                 </div>
-                <button className={`shrink-0 flex flex-col items-center gap-1 rounded-control bg-white/15 backdrop-blur-sm px-3.5 py-2.5 font-semibold ring-1 ring-inset ring-white/30 hover:bg-white/25 active:scale-[0.97] transition duration-fast ${t.caption}`}>
-                    <ScanLine size={20} />
-                    <span>去支付</span>
+                <button
+                    type="button"
+                    onClick={() => setShowQrCode(v => !v)}
+                    aria-expanded={showQrCode}
+                    className={`shrink-0 flex items-center gap-1.5 rounded-control bg-white text-brand-800 px-3.5 py-2.5 font-semibold shadow-raised ring-1 ring-inset ring-white/80 hover:bg-brand-50 active:scale-[0.97] transition duration-fast ${t.caption}`}
+                >
+                    {showQrCode ? <ChevronUp size={16} /> : <QrCode size={16} />}
+                    <span>{showQrCode ? '收起凭证' : '刷医保码'}</span>
                 </button>
             </div>
 
+            {showQrCode && (
+                <div className="relative mt-4 rounded-control bg-white p-3.5 text-ink-900 shadow-raised ring-1 ring-black/5 animate-rise motion-reduce:animate-none">
+                    {/* 1D Medical Barcode */}
+                    <div className="flex flex-col items-center border-b border-ink-100 pb-2.5">
+                        <svg viewBox="0 0 180 28" className="w-44 h-7" aria-hidden="true">
+                            {(() => {
+                                let x = 6;
+                                return BARCODE_WIDTHS.map((w, idx) => {
+                                    const bar = <rect key={idx} x={x} y={2} width={w * 2.1} height={24} rx={0.6} fill="#0B1219" />;
+                                    x += w * 2.1 + (idx % 2 === 0 ? 2.4 : 3.4);
+                                    return bar;
+                                });
+                            })()}
+                        </svg>
+                        <span className="mt-1 text-caption font-medium tracking-widest text-ink-500 tabular-nums">
+                            2891 0482 7731 2918
+                        </span>
+                    </div>
+                    {/* 2D Dynamic Medical QR Matrix */}
+                    <div className="mt-3 flex items-center gap-3.5 justify-center">
+                        <div className="relative p-1.5 rounded-control bg-ink-50 ring-1 ring-ink-200/80 shrink-0">
+                            <svg viewBox="0 0 13 13" className="w-20 h-20" shapeRendering="crispEdges" aria-label="医保电子凭证动态二维码">
+                                {QR_CELLS.map((row, rIdx) =>
+                                    row.split('').map((cell, cIdx) =>
+                                        cell === '1' ? (
+                                            <rect key={`${rIdx}-${cIdx}`} x={cIdx} y={rIdx} width={1} height={1} fill="#07543D" />
+                                        ) : null
+                                    )
+                                )}
+                            </svg>
+                        </div>
+                        <div className="min-w-0 text-left">
+                            <div className={`font-semibold text-ink-900 ${t.body}`}>定点医药机构扫码结算</div>
+                            <div className={`mt-0.5 text-ink-500 ${t.caption}`}>动态码每 60 秒自动更新</div>
+                            <div className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-0.5 text-caption font-semibold text-brand-800 ring-1 ring-inset ring-brand-200">
+                                演示安全凭证 · 仅作展示
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             <div className="relative mt-4 grid grid-cols-2 gap-2.5">
                 {[
-                    ['统筹可用', masked(yuan(medicalSavings))],
-                    ['上月入账', yuan(lastDeposit, 2)],
+                    ['年度统筹可用', masked(yuan(medicalSavings))],
+                    ['上月个人入账', yuan(lastDeposit, 2)],
                 ].map(([label, value]) => (
                     <div key={label} className="min-w-0 rounded-control bg-white/10 ring-1 ring-inset ring-white/15 px-3 py-2">
                         <div className={`text-brand-100 ${t.caption}`}>{label}</div>
@@ -260,7 +345,7 @@ const ClinicRecommendationCard: FC<{ data: Record<string, unknown> }> = ({ data 
 
     return (
         <ResultCard
-            icon={isEmergency ? AlertTriangle : Stethoscope}
+            icon={isEmergency ? AlertTriangle : ClinicDuotoneIcon}
             tone={isEmergency ? 'danger' : 'brand'}
             alert={isEmergency}
             title="分诊建议"
@@ -326,7 +411,7 @@ const ReportAnalysisCard: FC<{ data: Record<string, unknown> }> = ({ data }) => 
 
     return (
         <ResultCard
-            icon={FileText}
+            icon={ReportScanDuotoneIcon}
             tone={isAbnormal ? 'warning' : 'brand'}
             title={(data.title as string) ?? '检验报告解读'}
             meta={<Badge tone={isAbnormal ? 'warning' : 'success'}>{statusText}</Badge>}
@@ -390,7 +475,7 @@ const MedicationCard: FC<{ data: Record<string, unknown> }> = ({ data }) => {
 
     if (!data.found || !drug) {
         return (
-            <ResultCard icon={Pill} tone="neutral" title={query || '药品查询'} meta={<Badge>未收录</Badge>}>
+            <ResultCard icon={CapsuleDuotoneIcon} tone="neutral" title={query || '药品查询'} meta={<Badge>未收录</Badge>}>
                 <Note icon={Info}>药品库里暂未收录「{query}」，回答中已结合医学知识库说明。用药前请咨询药师或医生。</Note>
             </ResultCard>
         );
@@ -399,7 +484,7 @@ const MedicationCard: FC<{ data: Record<string, unknown> }> = ({ data }) => {
     const brands = drug.brand_names?.filter(Boolean) ?? [];
     return (
         <ResultCard
-            icon={Pill}
+            icon={CapsuleDuotoneIcon}
             title={drug.generic_name || query}
             meta={<Badge tone={drug.otc ? 'success' : 'warning'}>{drug.otc ? '非处方药' : '处方药'}</Badge>}
         >
@@ -457,7 +542,7 @@ const PharmacyListCard: FC<{ data: Record<string, unknown> }> = ({ data }) => {
     const tip = data.tip as string | undefined;
 
     return (
-        <ResultCard icon={Store} title="附近药店" meta={location ? <Badge tone="neutral">{location}</Badge> : undefined}>
+        <ResultCard icon={PharmacyStoreDuotoneIcon} title="附近药店" meta={location ? <Badge tone="neutral">{location}</Badge> : undefined}>
             <ul className="divide-y divide-ink-200/60">
                 {pharmacies.map((p, i) => {
                     const dialable = /\d/.test(p.phone);
@@ -518,6 +603,8 @@ const ClinicSummaryCard: FC<{ data: ClinicSummaryData }> = ({ data }) => {
     const urgency = data.urgency ? URGENCY_META[data.urgency] : null;
     const duration = formatDuration(data.duration_seconds);
 
+    const consultantName = data.consultant && data.consultant !== '用户' ? data.consultant : USER_NAME;
+
     return (
         <ResultCard
             icon={ClipboardList}
@@ -527,7 +614,7 @@ const ClinicSummaryCard: FC<{ data: ClinicSummaryData }> = ({ data }) => {
             dataCard="clinic_summary"
         >
             <div className={`-mt-2 flex flex-wrap justify-between gap-x-3 text-ink-600 ${t.caption}`}>
-                <span>咨询人：{data.consultant || '—'}</span>
+                <span>咨询人：{consultantName}</span>
                 <span className="tabular-nums">
                     {formatClock(data.ended_at || data.started_at)}
                     {duration && <> · 通话时长 {duration}</>}

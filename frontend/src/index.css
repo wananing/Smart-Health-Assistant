@@ -5,21 +5,21 @@
 @layer base {
   html,
   body {
-    background-color: #f1ede6;
-    color: #151412;
+    background-color: #eef2f6;
+    color: #0b1219;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
   ::selection {
-    background-color: #dcece3;
-    color: #103224;
+    background-color: #d1f7e7;
+    color: #053f2e;
   }
 }
 
 @layer utilities {
-  /* Horizontal chip rows scroll without a visible scrollbar */
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
@@ -28,36 +28,42 @@
     scrollbar-width: none;
   }
 
-  /* Subtle right-edge fade hinting that a horizontal strip continues */
   .mask-fade-right {
-    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 24px), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 24px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
   }
 
-  /* Warm botanical paper canvas inside the app shell */
+  /* Luminous flagship iOS 18 canvas: optical porcelain with a whisper of emerald & sky aura */
   .bg-sanctuary {
-    background-color: #f8f6f2;
+    background-color: #f4f6f9;
     background-image:
-      radial-gradient(110% 55% at 0% 0%, rgba(220, 236, 227, 0.72) 0%, rgba(220, 236, 227, 0) 68%),
-      radial-gradient(90% 45% at 100% 8%, rgba(250, 236, 207, 0.36) 0%, rgba(250, 236, 207, 0) 64%),
-      linear-gradient(180deg, #faf8f4 0%, #f8f6f2 52%, #f2eee7 100%);
+      radial-gradient(120% 42% at 12% -6%, rgba(165, 236, 208, 0.38) 0%, rgba(165, 236, 208, 0) 62%),
+      radial-gradient(100% 38% at 92% 0%, rgba(185, 225, 254, 0.34) 0%, rgba(185, 225, 254, 0) 58%),
+      linear-gradient(180deg, #f8fafc 0%, #f4f6f9 45%, #eff2f7 100%);
   }
 
-  /* Studio backdrop visible around the phone frame on desktop viewports */
+  /* Studio showcase stage around the Titanium iPhone 16 Pro frame on desktop */
   .bg-studio-stage {
-    background-color: #eae5dc;
+    background-color: #e6ebf1;
     background-image:
-      radial-gradient(60% 55% at 22% 18%, rgba(186, 219, 201, 0.48) 0%, transparent 70%),
-      radial-gradient(55% 50% at 82% 85%, rgba(244, 215, 158, 0.32) 0%, transparent 72%),
-      linear-gradient(160deg, #efeae1 0%, #e5dfd4 100%);
+      radial-gradient(55% 50% at 20% 16%, rgba(165, 236, 208, 0.36) 0%, transparent 70%),
+      radial-gradient(50% 50% at 82% 84%, rgba(185, 225, 254, 0.36) 0%, transparent 72%),
+      linear-gradient(155deg, #eef2f7 0%, #dfe6ef 100%);
   }
 
-  /* Tactile paper card surface with subtle inner top highlight */
+  /* Optical white card with specular top highlight and whisper-light ambient elevation */
   .surface-card {
-    background: linear-gradient(180deg, #ffffff 0%, #fdfcf9 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #fcfdfe 100%);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.9),
-      0 1px 2px rgba(21, 20, 18, 0.04),
-      0 10px 26px -12px rgba(21, 35, 28, 0.13);
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 1px 2px rgba(11, 18, 25, 0.03),
+      0 8px 24px -10px rgba(11, 28, 38, 0.07);
+  }
+
+  /* Frosted translucent glass bar */
+  .surface-glass {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
   }
 }

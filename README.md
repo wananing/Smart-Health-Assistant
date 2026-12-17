@@ -2,7 +2,7 @@
 
 # 🏥 大健康智能助手 (Smart Health Assistant)
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-免_Key_在线交互体验-1b543b?style=flat&logo=googlechrome&logoColor=white)](https://wananing.github.io/Smart-Health-Assistant/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-免_Key_在线交互体验-086a4c?style=flat&logo=googlechrome&logoColor=white)](https://wananing.github.io/Smart-Health-Assistant/)
 [![CI](https://github.com/wananing/Smart-Health-Assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/wananing/Smart-Health-Assistant/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/wananing/Smart-Health-Assistant)](https://github.com/wananing/Smart-Health-Assistant/releases/latest)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](backend/pyproject.toml)
@@ -31,7 +31,7 @@
 
 ## 📸 运行效果预览
 
-这是一个 **纯移动端（Mobile-First）** 设计的项目，强烈建议使用 Chrome 手机模拟（iPhone 13 等）体验。截图中的数据均为合成数据。
+这是一个 **纯移动端（Mobile-First）** 设计的项目，强烈建议使用 Chrome 手机模拟（iPhone 16 Pro 等）体验，桌面端访问也会自动呈现 19.5:9 手机外框。截图中的数据均为合成数据。
 
 <table>
   <tr>

@@ -1,6 +1,6 @@
 # Smart Health Assistant
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_in_Browser_(No_API_Key)-1b543b?style=flat&logo=googlechrome&logoColor=white)](https://wananing.github.io/Smart-Health-Assistant/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_in_Browser_(No_API_Key)-086a4c?style=flat&logo=googlechrome&logoColor=white)](https://wananing.github.io/Smart-Health-Assistant/)
 [![CI](https://github.com/wananing/Smart-Health-Assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/wananing/Smart-Health-Assistant/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/wananing/Smart-Health-Assistant)](https://github.com/wananing/Smart-Health-Assistant/releases/latest)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](backend/pyproject.toml)

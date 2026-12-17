@@ -4,6 +4,7 @@ import AgentStatusBubble from './AgentStatusBubble';
 import ChatCardRenderer from './ChatCardRenderer';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import brandAvatar from '../../assets/icons/brand-avatar.webp';
 
 const GlobalChatView = () => {
     const { isElderMode, messages } = useGlobalStore();
@@ -20,7 +21,7 @@ const GlobalChatView = () => {
     }, [messages]);
 
     return (
-        <div className="px-4 pt-3 pb-2 space-y-4">
+        <div className="px-4 pt-2.5 pb-2 space-y-4">
             {messages.map((msg) => {
                 const hasTextOrGenerating = msg.text || msg.isGenerating;
 
@@ -29,7 +30,7 @@ const GlobalChatView = () => {
                         {/* 1. Agent Status Steps (Left aligned) */}
                         {msg.role === 'assistant' && (msg.isGenerating || (msg.steps && msg.steps.length > 0)) && (
                             <div className="flex justify-start">
-                                <div className="max-w-[88%]">
+                                <div className="max-w-[90%]">
                                     <AgentStatusBubble
                                         steps={msg.steps || []}
                                         isGenerating={msg.isGenerating ?? false}
@@ -49,13 +50,21 @@ const GlobalChatView = () => {
                             </div>
                         )}
 
-                        {/* 3. Message Text Bubble (User: Right, Assistant: Left) */}
+                        {/* 3. Message Text Bubble (User: Right, Assistant: Left with brand emblem) */}
                         {hasTextOrGenerating && (
-                            <div className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                            <div className={`flex items-start gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                                {msg.role === 'assistant' && (
+                                    <img
+                                        src={brandAvatar}
+                                        alt=""
+                                        aria-hidden="true"
+                                        className="w-7 h-7 mt-0.5 rounded-full object-cover shadow-raised ring-1 ring-ink-900/10 shrink-0 select-none"
+                                    />
+                                )}
                                 <div
-                                    className={`max-w-[86%] px-4 py-3 rounded-card overflow-hidden ${msg.role === 'user'
-                                        ? 'bg-gradient-to-br from-brand-600 to-brand-800 text-white rounded-tr-control shadow-raised ring-1 ring-inset ring-white/15'
-                                        : 'surface-card text-ink-800 rounded-tl-control ring-1 ring-inset ring-ink-200/80'
+                                    className={`max-w-[85%] px-4 py-3 rounded-card overflow-hidden ${msg.role === 'user'
+                                        ? 'bg-gradient-to-br from-brand-600 to-brand-800 text-white rounded-tr-control shadow-raised ring-1 ring-inset ring-white/20'
+                                        : 'surface-card text-ink-800 rounded-tl-control ring-1 ring-inset ring-ink-200/75'
                                         } ${isElderMode ? 'text-headline' : 'text-callout'}`}
                                 >
                                     {msg.text ? (

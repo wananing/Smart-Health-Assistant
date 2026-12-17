@@ -1,19 +1,19 @@
-import type { FC, ReactNode } from 'react';
+import type { ElementType, FC, ReactNode } from 'react';
 import { Check } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
 import { useTextScale } from '../../design/textScale';
 
 /**
- * Building blocks shared by every result card in the chat, reading as tactile
- * clinical stationery: warm paper surface, subtle top tone accent, icon tile +
- * editorial title header, recessed stat tiles, tone badges and clean footnotes.
+ * Building blocks shared by every result card in the chat, reading as high-precision
+ * modern clinical glass stationery: optical white surface, top tone hairline,
+ * duotone icon tile + display title header, recessed stat tiles, and clean footnotes.
  */
 
 export type Tone = 'brand' | 'success' | 'warning' | 'danger' | 'neutral';
+export type CardIconComponent = ElementType<{ size?: number | string; className?: string }>;
 
 const BADGE_TONES: Record<Tone, string> = {
     brand: 'bg-brand-50 text-brand-800 ring-brand-200',
-    success: 'bg-ink-50 text-ink-700 ring-ink-200',
+    success: 'bg-success-50 text-success-700 ring-success-100',
     warning: 'bg-warning-50 text-warning-800 ring-warning-200',
     danger: 'bg-danger-50 text-danger-700 ring-danger-200',
     neutral: 'bg-ink-50 text-ink-700 ring-ink-200',
@@ -36,7 +36,7 @@ const ACCENT_BAR_TONES: Record<Tone, string> = {
 };
 
 interface ResultCardProps {
-    icon: LucideIcon;
+    icon: CardIconComponent;
     title: ReactNode;
     /** Right side of the header: a badge or a short caption. */
     meta?: ReactNode;
@@ -111,7 +111,7 @@ export const SectionLabel: FC<{ children: ReactNode }> = ({ children }) => {
 };
 
 /** A soft footnote: tips, disclaimers. */
-export const Note: FC<{ icon?: LucideIcon; children: ReactNode }> = ({ icon: Icon, children }) => {
+export const Note: FC<{ icon?: CardIconComponent; children: ReactNode }> = ({ icon: Icon, children }) => {
     const t = useTextScale();
     return (
         <p className={`flex gap-2 rounded-control bg-ink-50/90 ring-1 ring-inset ring-ink-200/65 px-3 py-2.5 text-ink-700 ${t.caption}`}>

@@ -1,13 +1,17 @@
-import type { FC } from 'react';
-import { Activity, Check, CheckCircle2, Droplets, Footprints } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import type { ElementType, FC } from 'react';
+import { Check, CheckCircle2 } from 'lucide-react';
 import type { HabitGoal } from '../../types';
 import { useTextScale } from '../../design/textScale';
+import {
+    PulseWaveDuotoneIcon,
+    StepsDuotoneIcon,
+    WaterDropDuotoneIcon,
+} from '../icons/CustomIcons';
 
-const TONES: Record<HabitGoal['tone'], { bar: string; icon: string; Icon: LucideIcon }> = {
-    info: { bar: 'bg-info-500', icon: 'bg-info-50 text-info-600 ring-1 ring-inset ring-info-200/75', Icon: Droplets },
-    brand: { bar: 'bg-brand-600', icon: 'bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/75', Icon: Footprints },
-    danger: { bar: 'bg-danger-400', icon: 'bg-danger-50 text-danger-500 ring-1 ring-inset ring-danger-200/75', Icon: Activity },
+const TONES: Record<HabitGoal['tone'], { bar: string; icon: string; Icon: ElementType<{ size?: number | string; className?: string }> }> = {
+    info: { bar: 'bg-info-500', icon: 'bg-info-50 text-info-600 ring-1 ring-inset ring-info-200/75', Icon: WaterDropDuotoneIcon },
+    brand: { bar: 'bg-brand-600', icon: 'bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/75', Icon: StepsDuotoneIcon },
+    danger: { bar: 'bg-danger-400', icon: 'bg-danger-50 text-danger-500 ring-1 ring-inset ring-danger-200/75', Icon: PulseWaveDuotoneIcon },
 };
 
 interface HabitRowProps {
