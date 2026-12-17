@@ -10,7 +10,7 @@ import {
 
 const TONES: Record<HabitGoal['tone'], { bar: string; icon: string; Icon: ElementType<{ size?: number | string; className?: string }> }> = {
     info: { bar: 'bg-info-500', icon: 'bg-info-50 text-info-600 ring-1 ring-inset ring-info-200/75', Icon: WaterDropDuotoneIcon },
-    brand: { bar: 'bg-brand-600', icon: 'bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/75', Icon: StepsDuotoneIcon },
+    brand: { bar: 'bg-vital-500', icon: 'bg-vital-50 text-vital-600 ring-1 ring-inset ring-vital-200/75', Icon: StepsDuotoneIcon },
     danger: { bar: 'bg-danger-400', icon: 'bg-danger-50 text-danger-500 ring-1 ring-inset ring-danger-200/75', Icon: PulseWaveDuotoneIcon },
 };
 
@@ -31,22 +31,22 @@ const HabitRow: FC<HabitRowProps> = ({ habit, onToggle }) => {
             onClick={onToggle}
             aria-pressed={complete}
             className={`w-full text-left rounded-card surface-card p-4 flex items-center gap-3.5 ring-1 ring-inset active:scale-[0.99] transition duration-fast ${complete
-                ? 'ring-brand-300/90 bg-brand-50/30'
-                : 'ring-ink-200/80 hover:ring-brand-200'}`}
+                ? 'ring-ink-300 bg-ink-50/45'
+                : 'ring-ink-200/80 hover:ring-ink-300'}`}
         >
             <span
                 className={`w-10 h-10 rounded-control flex items-center justify-center shrink-0 transition-colors duration-base ${complete
-                    ? 'bg-success-50 text-success-600 ring-1 ring-inset ring-success-100'
+                    ? 'bg-ink-900 text-white'
                     : tone.icon}`}
             >
                 <Icon size={20} />
             </span>
             <div className="flex-1 min-w-0">
                 <div className="mb-2 flex items-center justify-between gap-2">
-                    <span className={`font-semibold truncate ${complete ? 'text-brand-900' : 'text-ink-900'} ${t.body}`}>
+                    <span className={`font-semibold truncate text-ink-900 ${t.body}`}>
                         {habit.title}
                     </span>
-                    <span className={`shrink-0 inline-flex items-center gap-1 tabular-nums ${complete ? 'font-semibold text-brand-800' : habit.progress > 0 ? 'text-ink-700' : 'text-ink-500'} ${t.caption}`}>
+                    <span className={`shrink-0 inline-flex items-center gap-1 tabular-nums ${complete ? 'font-semibold text-ink-900' : habit.progress > 0 ? 'text-ink-700' : 'text-ink-500'} ${t.caption}`}>
                         {complete && <Check size={12} strokeWidth={3} className="text-success-600" />}
                         {habit.current}
                     </span>
@@ -60,7 +60,7 @@ const HabitRow: FC<HabitRowProps> = ({ habit, onToggle }) => {
                     aria-label={`${habit.title} 完成度`}
                 >
                     <div
-                        className={`h-full rounded-full transition-[width] duration-slow ${complete ? 'bg-brand-600' : tone.bar}`}
+                        className={`h-full rounded-full transition-[width] duration-slow ${complete ? 'bg-ink-900' : tone.bar}`}
                         style={{ width: `${Math.max(habit.progress, complete ? 100 : 4)}%` }}
                     />
                 </div>

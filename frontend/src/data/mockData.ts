@@ -11,12 +11,12 @@ import {
 
 export const USER_NAME = '林知夏';
 
-export const MODULES: { id: ChatMode; name: string; icon: FC<CustomIconProps> }[] = [
-    { id: 'clinic', name: 'AI诊室', icon: ClinicDuotoneIcon },
-    { id: 'dashboard', name: '健康小目标', icon: VitalRingDuotoneIcon },
-    { id: 'pharmacy', name: '药管家', icon: CapsuleDuotoneIcon },
-    { id: 'insurance', name: '查医保', icon: ShieldCardDuotoneIcon },
-    { id: 'report', name: '拍报告', icon: ReportScanDuotoneIcon },
+export const MODULES: { id: ChatMode; name: string; icon: FC<CustomIconProps>; iconTone: string }[] = [
+    { id: 'clinic', name: 'AI诊室', icon: ClinicDuotoneIcon, iconTone: 'text-brand-600' },
+    { id: 'dashboard', name: '健康小目标', icon: VitalRingDuotoneIcon, iconTone: 'text-vital-600' },
+    { id: 'pharmacy', name: '药管家', icon: CapsuleDuotoneIcon, iconTone: 'text-vital-600' },
+    { id: 'insurance', name: '查医保', icon: ShieldCardDuotoneIcon, iconTone: 'text-royal-600' },
+    { id: 'report', name: '拍报告', icon: ReportScanDuotoneIcon, iconTone: 'text-info-600' },
 ];
 
 export const MOCK_HABITS: HabitGoal[] = [

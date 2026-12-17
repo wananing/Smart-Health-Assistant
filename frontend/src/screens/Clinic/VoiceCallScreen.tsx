@@ -489,7 +489,7 @@ const VoiceCallScreen = () => {
                 {failure ? (
                     <div className="flex-1 flex items-center gap-2">
                         <button type="button" onClick={handleRetry} className="h-11 px-5 rounded-full bg-white text-ink-800 font-semibold text-body shadow-raised ring-1 ring-inset ring-ink-200">重试</button>
-                        <button type="button" onClick={finishCall} className="h-11 px-5 rounded-full bg-brand-700 text-white font-semibold text-body shadow-raised">改用文字问诊</button>
+                        <button type="button" onClick={finishCall} className="h-11 px-5 rounded-full bg-ink-900 text-white font-semibold text-body shadow-raised">改用文字问诊</button>
                     </div>
                 ) : (
                     <div className="flex-1 min-h-0 w-full flex pt-2">
@@ -530,7 +530,7 @@ const VoiceCallScreen = () => {
                     <button
                         type="button"
                         onClick={handleConfirm}
-                        className={`rounded-control bg-brand-700 font-semibold text-white shadow-raised hover:bg-brand-800 active:scale-[0.98] transition duration-fast ${isElderMode ? 'h-14 text-title' : 'h-12 text-callout'}`}
+                        className={`rounded-control bg-ink-900 font-semibold text-white shadow-raised hover:bg-ink-800 active:scale-[0.98] transition duration-fast ${isElderMode ? 'h-14 text-title' : 'h-12 text-callout'}`}
                     >
                         对，继续
                     </button>
@@ -565,7 +565,7 @@ const VoiceCallScreen = () => {
                         onClick={handleSendText}
                         disabled={!live || !textDraft.trim()}
                         aria-label="发送"
-                        className={`shrink-0 rounded-full bg-brand-700 text-white flex items-center justify-center shadow-raised disabled:bg-ink-100 disabled:text-ink-400 disabled:shadow-none transition-colors duration-base ${isElderMode ? 'w-14 h-14' : 'w-11 h-11'}`}
+                        className={`shrink-0 rounded-full bg-ink-900 text-white flex items-center justify-center shadow-raised disabled:bg-ink-100 disabled:text-ink-400 disabled:shadow-none transition-colors duration-base ${isElderMode ? 'w-14 h-14' : 'w-11 h-11'}`}
                     >
                         <Send size={18} />
                     </button>

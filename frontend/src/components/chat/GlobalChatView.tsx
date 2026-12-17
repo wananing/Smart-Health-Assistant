@@ -63,8 +63,8 @@ const GlobalChatView = () => {
                                 )}
                                 <div
                                     className={`max-w-[85%] px-4 py-3 rounded-card overflow-hidden ${msg.role === 'user'
-                                        ? 'bg-gradient-to-br from-brand-600 to-brand-800 text-white rounded-tr-control shadow-raised ring-1 ring-inset ring-white/20'
-                                        : 'surface-card text-ink-800 rounded-tl-control ring-1 ring-inset ring-ink-200/75'
+                                        ? 'bg-ink-900 text-white rounded-tr-control shadow-raised ring-1 ring-inset ring-white/12'
+                                        : 'surface-card text-ink-800 rounded-tl-control ring-1 ring-inset ring-ink-200/80'
                                         } ${isElderMode ? 'text-headline' : 'text-callout'}`}
                                 >
                                     {msg.text ? (
@@ -73,18 +73,18 @@ const GlobalChatView = () => {
                                             components={{
                                                 p: ({ children }) => <p className="mb-2 last:mb-0 leading-relaxed">{children}</p>,
                                                 ul: ({ children }) => (
-                                                    <ul className={`list-disc pl-5 mb-2 space-y-1 ${msg.role === 'user' ? 'marker:text-brand-200' : 'marker:text-brand-600'}`}>
+                                                    <ul className={`list-disc pl-5 mb-2 space-y-1 ${msg.role === 'user' ? 'marker:text-ink-300' : 'marker:text-ink-400'}`}>
                                                         {children}
                                                     </ul>
                                                 ),
                                                 ol: ({ children }) => (
-                                                    <ol className={`list-decimal pl-5 mb-2 space-y-1 ${msg.role === 'user' ? 'marker:text-brand-200' : 'marker:text-brand-700'}`}>
+                                                    <ol className={`list-decimal pl-5 mb-2 space-y-1 ${msg.role === 'user' ? 'marker:text-ink-300' : 'marker:text-ink-500'}`}>
                                                         {children}
                                                     </ol>
                                                 ),
                                                 li: ({ children }) => <li className="leading-relaxed">{children}</li>,
                                                 strong: ({ children }) => (
-                                                    <strong className={`font-semibold ${msg.role === 'user' ? 'text-white' : 'text-brand-800'}`}>
+                                                    <strong className={`font-semibold ${msg.role === 'user' ? 'text-white' : 'text-ink-900'}`}>
                                                         {children}
                                                     </strong>
                                                 ),
@@ -95,9 +95,9 @@ const GlobalChatView = () => {
                                         </ReactMarkdown>
                                     ) : (
                                         <span className="inline-flex gap-1.5 items-center h-6 px-1" aria-label="正在输入">
-                                            <span className="w-1.5 h-1.5 bg-brand-400 rounded-full animate-bounce motion-reduce:animate-none [animation-delay:0ms]" />
-                                            <span className="w-1.5 h-1.5 bg-brand-500 rounded-full animate-bounce motion-reduce:animate-none [animation-delay:150ms]" />
-                                            <span className="w-1.5 h-1.5 bg-brand-600 rounded-full animate-bounce motion-reduce:animate-none [animation-delay:300ms]" />
+                                            <span className="w-1.5 h-1.5 bg-ink-300 rounded-full animate-bounce motion-reduce:animate-none [animation-delay:0ms]" />
+                                            <span className="w-1.5 h-1.5 bg-ink-400 rounded-full animate-bounce motion-reduce:animate-none [animation-delay:150ms]" />
+                                            <span className="w-1.5 h-1.5 bg-ink-600 rounded-full animate-bounce motion-reduce:animate-none [animation-delay:300ms]" />
                                         </span>
                                     )}
                                 </div>

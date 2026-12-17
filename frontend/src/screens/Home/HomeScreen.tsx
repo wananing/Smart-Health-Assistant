@@ -76,13 +76,13 @@ const HomeScreen = () => {
                                 大健康 AI 助手
                             </h1>
                             {demoActive && (
-                                <span className="shrink-0 rounded-full bg-brand-50 px-2 py-0.5 text-caption font-semibold text-brand-800 ring-1 ring-inset ring-brand-200">
+                                <span className="shrink-0 rounded-full bg-ink-100 px-2 py-0.5 text-caption font-semibold text-ink-700 ring-1 ring-inset ring-ink-200">
                                     演示
                                 </span>
                             )}
                         </div>
                         <p className={`flex items-center gap-1.5 whitespace-nowrap text-ink-500 ${isElderMode ? 'text-body' : 'text-caption'}`}>
-                            <span className="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0" aria-hidden="true" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-success-500 shrink-0" aria-hidden="true" />
                             <span className="truncate">在线 · 全科健康伴侣</span>
                         </p>
                     </div>
@@ -92,11 +92,11 @@ const HomeScreen = () => {
                     role="switch"
                     aria-checked={isElderMode}
                     className={`shrink-0 flex items-center gap-2 rounded-full pl-3.5 pr-1.5 font-semibold shadow-raised ring-1 ring-inset active:scale-[0.98] transition duration-fast ${isElderMode
-                        ? 'h-11 text-callout bg-brand-50 text-brand-900 ring-brand-200'
-                        : 'h-9 text-body bg-white/95 text-ink-800 ring-ink-200/90 hover:ring-brand-200'}`}
+                        ? 'h-11 text-callout bg-ink-100 text-ink-900 ring-ink-300'
+                        : 'h-9 text-body bg-white/95 text-ink-800 ring-ink-200/90 hover:ring-ink-300'}`}
                 >
                     长辈模式
-                    <span className={`relative rounded-full transition-colors duration-base ${isElderMode ? 'w-11 h-6 bg-brand-700' : 'w-9 h-5 bg-ink-300'}`}>
+                    <span className={`relative rounded-full transition-colors duration-base ${isElderMode ? 'w-11 h-6 bg-ink-900' : 'w-9 h-5 bg-ink-300'}`}>
                         <span className={`absolute top-0.5 left-0.5 rounded-full bg-white shadow-raised transition-transform duration-base ${isElderMode ? 'w-5 h-5 translate-x-5' : 'w-4 h-4'}`} />
                     </span>
                 </button>
@@ -112,39 +112,39 @@ const HomeScreen = () => {
                     <div className="px-4 pt-3.5 pb-1">
                         <button
                             onClick={openVoiceCall}
-                            className="relative overflow-hidden w-full flex items-center gap-4 px-5 py-4 rounded-card bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 text-left text-white shadow-floating ring-1 ring-inset ring-white/20 active:scale-[0.98] transition duration-fast"
+                            className="relative overflow-hidden w-full flex items-center gap-4 px-5 py-4 rounded-card bg-gradient-to-br from-ink-900 via-ink-800 to-brand-900 text-left text-white shadow-floating ring-1 ring-inset ring-white/15 active:scale-[0.98] transition duration-fast"
                         >
-                            <span className="pointer-events-none absolute -right-8 -top-8 w-32 h-32 rounded-full bg-white/10" aria-hidden="true" />
-                            <span className="relative w-14 h-14 rounded-full bg-white/15 ring-1 ring-inset ring-white/30 flex items-center justify-center shrink-0">
-                                <span className="absolute inset-0 rounded-full bg-white/20 animate-breathe motion-reduce:animate-none" />
+                            <span className="pointer-events-none absolute -right-8 -top-8 w-32 h-32 rounded-full bg-brand-400/15" aria-hidden="true" />
+                            <span className="relative w-14 h-14 rounded-full bg-white/12 ring-1 ring-inset ring-white/25 flex items-center justify-center shrink-0">
+                                <span className="absolute inset-0 rounded-full bg-brand-400/25 animate-breathe motion-reduce:animate-none" />
                                 <Phone size={26} fill="currentColor" strokeWidth={0} className="relative" />
                             </span>
                             <span className="relative flex-1 min-w-0">
                                 <span className="block font-display font-semibold text-headline">语音问诊</span>
-                                <span className="block text-brand-50 text-callout mt-0.5">像打电话一样说症状，随时开口</span>
+                                <span className="block text-ink-200 text-callout mt-0.5">像打电话一样说症状，随时开口</span>
                             </span>
-                            <ChevronRight size={24} className="relative shrink-0 text-brand-100" />
+                            <ChevronRight size={24} className="relative shrink-0 text-ink-300" />
                         </button>
                     </div>
                 )}
 
-                {/* Today's health summary card, shown before the conversation unfolds */}
+                {/* Today's health summary card: Apple Health Activity Coral-Orange & Multi-Accent */}
                 {isIdle && (
                     <div className="px-4 pt-3.5 pb-2 animate-rise motion-reduce:animate-none">
                         <button
                             onClick={() => setChatMode('dashboard')}
-                            className="group relative overflow-hidden w-full text-left rounded-card surface-card ring-1 ring-inset ring-ink-200/75 hover:ring-brand-300/80 p-4 active:scale-[0.99] transition duration-base"
+                            className="group relative overflow-hidden w-full text-left rounded-card surface-card ring-1 ring-inset ring-ink-200/80 hover:ring-ink-300 p-4 active:scale-[0.99] transition duration-base"
                         >
                             <div
-                                className="pointer-events-none absolute -right-12 -top-12 w-40 h-40 rounded-full bg-gradient-to-br from-brand-100/60 to-transparent"
+                                className="pointer-events-none absolute -right-12 -top-12 w-40 h-40 rounded-full bg-gradient-to-br from-vital-100/55 to-transparent"
                                 aria-hidden="true"
                             />
                             <div className={`relative flex items-center justify-between text-ink-600 ${isElderMode ? 'text-callout' : 'text-caption'}`}>
-                                <span className="inline-flex items-center gap-1.5 font-semibold text-brand-800">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-brand-600" />
+                                <span className="inline-flex items-center gap-1.5 font-semibold text-ink-800">
+                                    <span className="w-1.5 h-1.5 rounded-full bg-vital-500" />
                                     今日健康概览
                                 </span>
-                                <span className="inline-flex items-center gap-0.5 text-ink-500 group-hover:text-brand-700 transition-colors duration-fast">
+                                <span className="inline-flex items-center gap-0.5 text-ink-500 group-hover:text-ink-900 transition-colors duration-fast">
                                     查看详情
                                     <ChevronRight size={15} className="transition-transform duration-fast group-hover:translate-x-0.5" />
                                 </span>
@@ -159,15 +159,15 @@ const HomeScreen = () => {
                                         <span className={`text-ink-500 font-medium ${isElderMode ? 'text-callout' : 'text-body'}`}>步 · 活力良好</span>
                                     </div>
                                     <div className="mt-2 flex flex-wrap gap-1.5">
-                                        <span className={`inline-flex items-center gap-1 rounded-full bg-warning-50/90 px-2.5 py-0.5 text-ink-800 ring-1 ring-inset ring-warning-200/70 whitespace-nowrap ${isElderMode ? 'text-body' : 'text-caption'}`}>
-                                            <Flame size={12} className="text-warning-600 shrink-0" />
+                                        <span className={`inline-flex items-center gap-1 rounded-full bg-vital-50 px-2.5 py-0.5 text-vital-800 ring-1 ring-inset ring-vital-200/75 whitespace-nowrap ${isElderMode ? 'text-body' : 'text-caption'}`}>
+                                            <Flame size={12} className="text-vital-600 shrink-0" />
                                             <span className="tabular-nums font-medium">320 千卡</span>
                                         </span>
-                                        <span className={`inline-flex items-center gap-1 rounded-full bg-info-50/90 px-2.5 py-0.5 text-ink-800 ring-1 ring-inset ring-info-200/70 whitespace-nowrap ${isElderMode ? 'text-body' : 'text-caption'}`}>
+                                        <span className={`inline-flex items-center gap-1 rounded-full bg-info-50 px-2.5 py-0.5 text-info-800 ring-1 ring-inset ring-info-200/75 whitespace-nowrap ${isElderMode ? 'text-body' : 'text-caption'}`}>
                                             <Moon size={12} className="text-info-600 shrink-0" />
                                             <span className="tabular-nums font-medium">7.5h 睡眠</span>
                                         </span>
-                                        <span className={`inline-flex items-center gap-1 rounded-full bg-danger-50/80 px-2.5 py-0.5 text-ink-800 ring-1 ring-inset ring-danger-200/70 whitespace-nowrap ${isElderMode ? 'text-body' : 'text-caption'}`}>
+                                        <span className={`inline-flex items-center gap-1 rounded-full bg-danger-50 px-2.5 py-0.5 text-danger-800 ring-1 ring-inset ring-danger-200/75 whitespace-nowrap ${isElderMode ? 'text-body' : 'text-caption'}`}>
                                             <Heart size={11} className="text-danger-500 shrink-0" />
                                             <span className="tabular-nums font-medium">72 bpm</span>
                                         </span>
@@ -178,11 +178,11 @@ const HomeScreen = () => {
                                     <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
                                         <defs>
                                             <linearGradient id="homeStepRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                                <stop offset="0%" stopColor="#12A174" />
-                                                <stop offset="100%" stopColor="#086A4C" />
+                                                <stop offset="0%" stopColor="#FB923C" />
+                                                <stop offset="100%" stopColor="#EA580C" />
                                             </linearGradient>
                                         </defs>
-                                        <circle cx="18" cy="18" r="15.5" fill="none" strokeWidth="3.2" className="stroke-brand-100" />
+                                        <circle cx="18" cy="18" r="15.5" fill="none" strokeWidth="3.2" className="stroke-vital-100" />
                                         <circle
                                             cx="18"
                                             cy="18"
@@ -195,7 +195,7 @@ const HomeScreen = () => {
                                         />
                                     </svg>
                                     <div className="absolute inset-0 flex flex-col items-center justify-center leading-none">
-                                        <span className="text-body font-semibold text-brand-800 tabular-nums">{STEP_GOAL_PERCENT}%</span>
+                                        <span className="text-body font-semibold text-vital-700 tabular-nums">{STEP_GOAL_PERCENT}%</span>
                                     </div>
                                 </div>
                             </div>
@@ -203,7 +203,7 @@ const HomeScreen = () => {
                             {/* 7-day miniature activity trend bar strip */}
                             <div className="relative mt-3 pt-2.5 border-t border-ink-100 flex items-center justify-between gap-3">
                                 <span className={`text-ink-500 tabular-nums ${isElderMode ? 'text-body' : 'text-caption'}`}>
-                                    近 7 日活动趋势 · <strong className="font-semibold text-brand-800">5 天达标</strong>
+                                    近 7 日活动趋势 · <strong className="font-semibold text-ink-900">5 天达标</strong>
                                 </span>
                                 <svg width="78" height="18" viewBox="0 0 78 18" className="shrink-0" aria-hidden="true">
                                     {WEEKLY_STEP_BARS.map((pct, idx) => {
@@ -217,7 +217,7 @@ const HomeScreen = () => {
                                                 width="6.5"
                                                 height={barH}
                                                 rx="2.5"
-                                                className={isToday ? 'fill-brand-600' : pct >= 80 ? 'fill-brand-300' : 'fill-ink-200'}
+                                                className={isToday ? 'fill-vital-500' : pct >= 80 ? 'fill-vital-300' : 'fill-ink-200'}
                                             />
                                         );
                                     })}
@@ -227,7 +227,7 @@ const HomeScreen = () => {
                     </div>
                 )}
 
-                {/* 2x2 Flagship Bento Quick-Service Matrix with bespoke 3D frosted-glass icons */}
+                {/* 2x2 Multi-Accent Bento Quick-Service Matrix with bespoke 3D frosted-glass icons */}
                 {isIdle && (
                     <div className={`px-4 pt-0.5 pb-2 grid gap-2.5 animate-rise motion-reduce:animate-none ${isElderMode ? 'grid-cols-1' : 'grid-cols-2'}`}>
                         {quickServices.map((service) => (
@@ -235,7 +235,7 @@ const HomeScreen = () => {
                                 key={service.id}
                                 type="button"
                                 onClick={service.onClick}
-                                className="group flex items-center gap-2.5 rounded-card surface-card p-3 text-left ring-1 ring-inset ring-ink-200/75 hover:ring-brand-300/80 active:scale-[0.98] transition duration-fast"
+                                className="group flex items-center gap-2.5 rounded-card surface-card p-3 text-left ring-1 ring-inset ring-ink-200/80 hover:ring-ink-300 active:scale-[0.98] transition duration-fast"
                             >
                                 <img
                                     src={service.icon}
@@ -243,7 +243,7 @@ const HomeScreen = () => {
                                     className={`${isElderMode ? 'w-12 h-12' : 'w-11 h-11'} shrink-0 object-contain mix-blend-multiply select-none transition-transform duration-base group-hover:scale-105`}
                                 />
                                 <div className="min-w-0 flex-1">
-                                    <div className={`font-display font-semibold text-ink-900 truncate group-hover:text-brand-800 transition-colors duration-fast ${isElderMode ? 'text-callout' : 'text-body'}`}>
+                                    <div className={`font-display font-semibold text-ink-900 truncate transition-colors duration-fast ${isElderMode ? 'text-callout' : 'text-body'}`}>
                                         {service.title}
                                     </div>
                                     <div className={`text-ink-500 truncate mt-0.5 ${isElderMode ? 'text-body' : 'text-caption'}`}>

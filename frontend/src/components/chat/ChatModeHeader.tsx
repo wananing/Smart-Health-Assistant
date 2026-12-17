@@ -10,17 +10,18 @@ import {
     VitalRingDuotoneIcon,
 } from '../icons/CustomIcons';
 
-// Modes are told apart by bespoke duotone icon and name; colour stays on the brand so the app reads as one product.
+// Modes are told apart by bespoke duotone icon, semantic domain tint, and name.
 const MODE_CONFIG: Record<Exclude<ChatMode, 'general'>, {
     icon: FC<{ size?: number | string; className?: string }>;
     label: string;
     subtitle: string;
+    iconTone: string;
 }> = {
-    clinic: { icon: ClinicDuotoneIcon, label: 'AI 诊室', subtitle: '预问诊与科室分诊' },
-    insurance: { icon: ShieldCardDuotoneIcon, label: '医保专区', subtitle: '凭证、余额与政策' },
-    pharmacy: { icon: CapsuleDuotoneIcon, label: '药管家', subtitle: '用药安全与药店' },
-    report: { icon: ReportScanDuotoneIcon, label: '报告解读', subtitle: '检验单逐项分析' },
-    dashboard: { icon: VitalRingDuotoneIcon, label: '健康数据', subtitle: '日常活力追踪' },
+    clinic: { icon: ClinicDuotoneIcon, label: 'AI 诊室', subtitle: '预问诊与科室分诊', iconTone: 'bg-brand-50 text-brand-600 ring-brand-200/75' },
+    insurance: { icon: ShieldCardDuotoneIcon, label: '医保专区', subtitle: '凭证、余额与政策', iconTone: 'bg-royal-50 text-royal-600 ring-royal-200/75' },
+    pharmacy: { icon: CapsuleDuotoneIcon, label: '药管家', subtitle: '用药安全与药店', iconTone: 'bg-vital-50 text-vital-600 ring-vital-200/75' },
+    report: { icon: ReportScanDuotoneIcon, label: '报告解读', subtitle: '检验单逐项分析', iconTone: 'bg-info-50 text-info-600 ring-info-200/75' },
+    dashboard: { icon: VitalRingDuotoneIcon, label: '健康数据', subtitle: '日常活力追踪', iconTone: 'bg-vital-50 text-vital-600 ring-vital-200/75' },
 };
 
 const ChatModeHeader: FC = () => {
@@ -33,8 +34,8 @@ const ChatModeHeader: FC = () => {
     const Icon = config.icon;
 
     return (
-        <div className="shrink-0 z-10 mx-4 mt-2.5 mb-1 flex items-center gap-2.5 rounded-full surface-card ring-1 ring-inset ring-brand-200/75 pl-1.5 pr-1.5 py-1.5 animate-rise motion-reduce:animate-none">
-            <span className="w-9 h-9 rounded-full bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/70 flex items-center justify-center shrink-0">
+        <div className="shrink-0 z-10 mx-4 mt-2.5 mb-1 flex items-center gap-2.5 rounded-full surface-card ring-1 ring-inset ring-ink-200/85 pl-1.5 pr-1.5 py-1.5 animate-rise motion-reduce:animate-none">
+            <span className={`w-9 h-9 rounded-full ring-1 ring-inset flex items-center justify-center shrink-0 ${config.iconTone}`}>
                 <Icon size={18} />
             </span>
             <div className="flex-1 min-w-0 flex items-baseline gap-2">
@@ -51,7 +52,7 @@ const ChatModeHeader: FC = () => {
                 <button
                     onClick={openVoiceCall}
                     title="语音问诊"
-                    className={`flex items-center gap-1.5 rounded-full bg-gradient-to-br from-brand-600 to-brand-800 px-3.5 font-semibold text-white shadow-raised ring-1 ring-inset ring-white/20 hover:from-brand-700 hover:to-brand-900 active:scale-[0.98] transition duration-fast shrink-0 ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'}`}
+                    className={`flex items-center gap-1.5 rounded-full bg-ink-900 px-3.5 font-semibold text-white shadow-raised ring-1 ring-inset ring-white/15 hover:bg-ink-800 active:scale-[0.98] transition duration-fast shrink-0 ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'}`}
                 >
                     <Phone size={14} fill="currentColor" strokeWidth={0} /> 语音问诊
                 </button>

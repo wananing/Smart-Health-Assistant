@@ -20,24 +20,52 @@ interface WelcomeCardProps {
     payload: Extract<ChatCardPayload, { type: 'mode_welcome' }>;
 }
 
+const MODE_STYLES: Record<string, { glow: string; spark: string; chip: string; arrow: string }> = {
+    clinic: {
+        glow: 'from-brand-100/65 to-transparent',
+        spark: 'text-brand-600',
+        chip: 'bg-brand-50/75 text-brand-800 ring-brand-200/80 hover:bg-brand-100/80',
+        arrow: 'text-brand-600/70 group-hover:text-brand-800',
+    },
+    insurance: {
+        glow: 'from-royal-100/65 to-transparent',
+        spark: 'text-royal-600',
+        chip: 'bg-royal-50/75 text-royal-800 ring-royal-200/80 hover:bg-royal-100/80',
+        arrow: 'text-royal-600/70 group-hover:text-royal-800',
+    },
+    pharmacy: {
+        glow: 'from-vital-100/65 to-transparent',
+        spark: 'text-vital-600',
+        chip: 'bg-vital-50/75 text-vital-800 ring-vital-200/80 hover:bg-vital-100/80',
+        arrow: 'text-vital-600/70 group-hover:text-vital-800',
+    },
+    report: {
+        glow: 'from-info-100/65 to-transparent',
+        spark: 'text-info-600',
+        chip: 'bg-info-50/75 text-info-800 ring-info-200/80 hover:bg-info-100/80',
+        arrow: 'text-info-600/70 group-hover:text-info-800',
+    },
+};
+
 export const ModeWelcomeCard: FC<WelcomeCardProps> = ({ payload }) => {
     const { isElderMode } = useGlobalStore();
     const chips = MODE_CHIPS[payload.mode];
     if (!chips) return null;
+    const style = MODE_STYLES[payload.mode] ?? MODE_STYLES.clinic;
 
     const handleChip = (chip: string) => {
         window.dispatchEvent(new CustomEvent('chat:send', { detail: chip }));
     };
 
     return (
-        <div className="relative overflow-hidden rounded-card surface-card ring-1 ring-inset ring-brand-200/70 p-4 animate-rise motion-reduce:animate-none">
+        <div className="relative overflow-hidden rounded-card surface-card ring-1 ring-inset ring-ink-200/80 p-4 animate-rise motion-reduce:animate-none">
             <div
-                className="pointer-events-none absolute -right-10 -top-10 w-32 h-32 rounded-full bg-gradient-to-br from-brand-100/80 to-transparent"
+                className={`pointer-events-none absolute -right-10 -top-10 w-32 h-32 rounded-full bg-gradient-to-br ${style.glow}`}
                 aria-hidden="true"
             />
             <p className={`relative text-ink-800 ${isElderMode ? 'text-title' : 'text-callout'}`}>{payload.description}</p>
             <p className={`relative mt-3.5 mb-2 flex items-center gap-1.5 text-ink-600 ${isElderMode ? 'text-body' : 'text-caption'}`}>
-                <Sparkles size={13} className="text-brand-600 shrink-0" />
+                <Sparkles size={13} className={`${style.spark} shrink-0`} />
                 <span>常用咨询快捷指令</span>
             </p>
             <div className="relative flex flex-wrap gap-2">
@@ -45,10 +73,10 @@ export const ModeWelcomeCard: FC<WelcomeCardProps> = ({ payload }) => {
                     <button
                         key={chip}
                         onClick={() => handleChip(chip)}
-                        className={`group inline-flex items-center gap-1 rounded-full bg-brand-50/70 pl-3.5 pr-2.5 text-brand-800 ring-1 ring-inset ring-brand-200/85 hover:bg-brand-100/80 active:scale-[0.98] transition duration-fast ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'}`}
+                        className={`group inline-flex items-center gap-1 rounded-full pl-3.5 pr-2.5 ring-1 ring-inset active:scale-[0.98] transition duration-fast ${style.chip} ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'}`}
                     >
                         <span>{chip}</span>
-                        <ArrowUpRight size={13} className="text-brand-600/70 group-hover:text-brand-800 transition-colors duration-fast shrink-0" />
+                        <ArrowUpRight size={13} className={`${style.arrow} transition-colors duration-fast shrink-0`} />
                     </button>
                 ))}
             </div>

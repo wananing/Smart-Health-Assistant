@@ -21,7 +21,7 @@ type Tone = 'neutral' | 'active' | 'primary' | 'danger';
 const TONE: Record<Tone, string> = {
     neutral: 'bg-white text-ink-700 shadow-raised ring-1 ring-inset ring-ink-200/80',
     active: 'bg-ink-800 text-white shadow-raised',
-    primary: 'bg-gradient-to-b from-brand-500 to-brand-700 text-white shadow-raised',
+    primary: 'bg-ink-900 text-white shadow-raised',
     danger: 'bg-gradient-to-b from-danger-500 to-danger-600 text-white shadow-raised',
 };
 

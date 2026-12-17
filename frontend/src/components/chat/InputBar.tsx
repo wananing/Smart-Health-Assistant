@@ -13,6 +13,7 @@ interface AttachmentOption {
     label: string;
     description: string;
     icon: React.ElementType;
+    iconTone: string;
 }
 
 const ATTACHMENT_OPTIONS: Record<VisionScanType, AttachmentOption> = {
@@ -21,18 +22,21 @@ const ATTACHMENT_OPTIONS: Record<VisionScanType, AttachmentOption> = {
         label: '拍报告',
         description: '上传检查/检验单',
         icon: ReportScanDuotoneIcon,
+        iconTone: 'bg-info-50 text-info-600 ring-info-200/75',
     },
     drug_box: {
         scanType: 'drug_box',
         label: '拍药盒',
         description: '识别药品包装',
         icon: DrugBoxDuotoneIcon,
+        iconTone: 'bg-vital-50 text-vital-600 ring-vital-200/75',
     },
     trace_code: {
         scanType: 'trace_code',
         label: '扫追溯码',
         description: '核验电子监管码',
         icon: TraceCodeDuotoneIcon,
+        iconTone: 'bg-brand-50 text-brand-600 ring-brand-200/75',
     },
 };
 
@@ -131,9 +135,9 @@ const InputBar: React.FC<InputBarProps> = ({
                                         type="button"
                                         onClick={() => handlePickImage(option.scanType)}
                                         disabled={isVisionUploading}
-                                        className="w-full flex items-center gap-3 rounded-control px-2.5 py-2.5 text-left hover:bg-brand-50 active:scale-[0.99] disabled:opacity-50 disabled:hover:bg-transparent transition duration-fast"
+                                        className="w-full flex items-center gap-3 rounded-control px-2.5 py-2.5 text-left hover:bg-ink-50 active:scale-[0.99] disabled:opacity-50 disabled:hover:bg-transparent transition duration-fast"
                                     >
-                                        <span className="w-10 h-10 rounded-control bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/70 flex items-center justify-center shrink-0">
+                                        <span className={`w-10 h-10 rounded-control ring-1 ring-inset flex items-center justify-center shrink-0 ${option.iconTone}`}>
                                             <Icon size={18} />
                                         </span>
                                         <span className="min-w-0">
@@ -152,8 +156,8 @@ const InputBar: React.FC<InputBarProps> = ({
                     disabled={isVisionUploading}
                     aria-expanded={isAttachmentOpen}
                     className={`${isElderMode ? 'w-14 h-14' : 'w-12 h-12'} shrink-0 rounded-full flex items-center justify-center shadow-raised ring-1 ring-inset active:scale-[0.96] transition duration-fast disabled:opacity-60 ${isAttachmentOpen
-                        ? 'bg-brand-50 text-brand-800 ring-brand-300'
-                        : 'bg-white text-ink-700 ring-ink-200/90 hover:text-brand-700 hover:ring-brand-200'}`}
+                        ? 'bg-ink-900 text-white ring-ink-900'
+                        : 'bg-white text-ink-700 ring-ink-200/90 hover:text-ink-900 hover:ring-ink-300'}`}
                     aria-label="打开图片上传菜单"
                 >
                     <Plus size={22} className={`transition-transform duration-base ${isAttachmentOpen ? 'rotate-45' : ''}`} />
@@ -168,13 +172,13 @@ const InputBar: React.FC<InputBarProps> = ({
                         if (e.key === 'Enter' && !e.nativeEvent.isComposing) onSend();
                     }}
                     placeholder={isElderMode ? '打字提问' : '问症状、查医保、看报告'}
-                    className={`w-full rounded-full bg-white pl-4 text-ink-900 placeholder:text-ink-400 truncate shadow-raised ring-1 ring-inset ring-ink-200/90 focus:outline-none focus:ring-2 focus:ring-brand-600 transition duration-base ${isElderMode ? 'h-14 pr-14 text-title' : 'h-12 pr-12 text-callout'}`}
+                    className={`w-full rounded-full bg-white pl-4 text-ink-900 placeholder:text-ink-400 truncate shadow-raised ring-1 ring-inset ring-ink-200/90 focus:outline-none focus:ring-2 focus:ring-ink-900 transition duration-base ${isElderMode ? 'h-14 pr-14 text-title' : 'h-12 pr-12 text-callout'}`}
                 />
                 <button
                     onClick={onSend}
                     disabled={!inputValue.trim()}
                     aria-label="发送"
-                    className={`absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full flex items-center justify-center transition duration-base enabled:active:scale-[0.94] ${isElderMode ? 'w-11 h-11' : 'w-9 h-9'} ${inputValue.trim() ? 'bg-brand-700 text-white shadow-raised hover:bg-brand-800' : 'bg-ink-100 text-ink-400'}`}
+                    className={`absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full flex items-center justify-center transition duration-base enabled:active:scale-[0.94] ${isElderMode ? 'w-11 h-11' : 'w-9 h-9'} ${inputValue.trim() ? 'bg-ink-900 text-white shadow-raised hover:bg-ink-800' : 'bg-ink-100 text-ink-400'}`}
                 >
                     <Send size={16} />
                 </button>
@@ -185,7 +189,7 @@ const InputBar: React.FC<InputBarProps> = ({
                     onClick={openVoiceCall}
                     aria-label="语音问诊通话"
                     title="打电话问诊"
-                    className={`${isElderMode ? 'w-14 h-14' : 'w-12 h-12'} shrink-0 rounded-full bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-raised ring-1 ring-inset ring-white/25 flex items-center justify-center hover:from-brand-700 hover:to-brand-900 active:scale-[0.94] transition duration-fast`}
+                    className={`${isElderMode ? 'w-14 h-14' : 'w-12 h-12'} shrink-0 rounded-full bg-ink-900 text-white shadow-raised ring-1 ring-inset ring-white/15 flex items-center justify-center hover:bg-ink-800 active:scale-[0.94] transition duration-fast`}
                 >
                     <Phone size={isElderMode ? 24 : 20} fill="currentColor" strokeWidth={0} />
                 </button>

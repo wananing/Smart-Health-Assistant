@@ -28,10 +28,10 @@ const VitalsHero: FC = () => {
 
     return (
         <section className="space-y-3">
-            {/* Today's step goal + 7-day trend bar chart */}
-            <div className="relative overflow-hidden rounded-card surface-card ring-1 ring-inset ring-ink-200/75 p-5">
+            {/* Today's step goal + 7-day trend bar chart (Apple Health Activity Coral-Orange) */}
+            <div className="relative overflow-hidden rounded-card surface-card ring-1 ring-inset ring-ink-200/80 p-5">
                 <div
-                    className="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full bg-gradient-to-br from-brand-100/65 to-transparent"
+                    className="pointer-events-none absolute -right-12 -top-12 w-44 h-44 rounded-full bg-gradient-to-br from-vital-100/60 to-transparent"
                     aria-hidden="true"
                 />
                 <div className="relative flex items-center gap-4">
@@ -39,11 +39,11 @@ const VitalsHero: FC = () => {
                         <svg className="w-full h-full -rotate-90" viewBox="0 0 36 36">
                             <defs>
                                 <linearGradient id="dashboardRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stopColor="#12A375" />
-                                    <stop offset="100%" stopColor="#086A4C" />
+                                    <stop offset="0%" stopColor="#FB923C" />
+                                    <stop offset="100%" stopColor="#EA580C" />
                                 </linearGradient>
                             </defs>
-                            <circle cx="18" cy="18" r="15.5" fill="none" strokeWidth="3.2" className="stroke-brand-100" />
+                            <circle cx="18" cy="18" r="15.5" fill="none" strokeWidth="3.2" className="stroke-vital-100" />
                             <circle
                                 cx="18"
                                 cy="18"
@@ -56,19 +56,19 @@ const VitalsHero: FC = () => {
                             />
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
-                            <StepsDuotoneIcon size={18} className="text-brand-700" />
-                            <span className={`mt-0.5 font-semibold text-brand-800 tabular-nums ${t.body}`}>{percent}%</span>
+                            <StepsDuotoneIcon size={18} className="text-vital-600" />
+                            <span className={`mt-0.5 font-semibold text-vital-700 tabular-nums ${t.body}`}>{percent}%</span>
                         </div>
                     </div>
                     <div className="relative min-w-0 flex-1">
-                        <div className={`font-semibold text-brand-800 ${t.caption}`}>今日步数</div>
+                        <div className={`font-semibold text-ink-600 ${t.caption}`}>今日步数</div>
                         <div className="mt-0.5 flex items-baseline gap-1.5">
                             <span className="text-display font-semibold tracking-tight text-ink-900 tabular-nums">
                                 {STEPS.toLocaleString('zh-CN')}
                             </span>
                             <span className={`text-ink-500 ${t.body}`}>步</span>
                         </div>
-                        <div className={`mt-1.5 inline-flex items-center rounded-full bg-brand-50/85 px-2.5 py-0.5 text-brand-800 ring-1 ring-inset ring-brand-200/75 tabular-nums ${t.caption}`}>
+                        <div className={`mt-1.5 inline-flex items-center rounded-full bg-vital-50 px-2.5 py-0.5 text-vital-800 ring-1 ring-inset ring-vital-200/75 tabular-nums ${t.caption}`}>
                             目标 {STEP_GOAL.toLocaleString('zh-CN')} · 还差 {(STEP_GOAL - STEPS).toLocaleString('zh-CN')} 步
                         </div>
                     </div>
@@ -90,13 +90,13 @@ const VitalsHero: FC = () => {
                                         <div
                                             style={{ height: `${heightPct}%` }}
                                             className={`w-3.5 rounded-t-md transition-all duration-slow ${item.today
-                                                ? 'bg-gradient-to-t from-brand-700 to-brand-500 shadow-sm'
+                                                ? 'bg-gradient-to-t from-vital-600 to-vital-400 shadow-sm'
                                                 : metGoal
-                                                    ? 'bg-brand-300/90'
+                                                    ? 'bg-vital-300/90'
                                                     : 'bg-ink-200/90'}`}
                                         />
                                     </div>
-                                    <span className={`text-caption leading-none tabular-nums ${item.today ? 'font-semibold text-brand-800' : 'text-ink-500'}`}>
+                                    <span className={`text-caption leading-none tabular-nums ${item.today ? 'font-semibold text-vital-700' : 'text-ink-500'}`}>
                                         {item.day}
                                     </span>
                                 </div>

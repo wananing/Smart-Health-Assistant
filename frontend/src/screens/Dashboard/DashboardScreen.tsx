@@ -15,13 +15,13 @@ const DashboardScreen = () => {
                     <button
                         onClick={() => setChatMode('general')}
                         aria-label="返回"
-                        className="w-9 h-9 rounded-full bg-white/95 ring-1 ring-inset ring-ink-200/85 shadow-raised flex items-center justify-center text-ink-800 hover:bg-brand-50 hover:text-brand-800 active:scale-[0.94] transition duration-fast"
+                        className="w-9 h-9 rounded-full bg-white/95 ring-1 ring-inset ring-ink-200/85 shadow-raised flex items-center justify-center text-ink-800 hover:bg-ink-100 hover:text-ink-900 active:scale-[0.94] transition duration-fast"
                     >
                         <ChevronLeft size={20} />
                     </button>
                     <h2 className={`font-display font-semibold text-ink-900 ${t.title}`}>健康小目标</h2>
                 </div>
-                <span className={`inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 font-semibold text-brand-800 ring-1 ring-inset ring-brand-200/80 ${t.caption}`}>
+                <span className={`inline-flex items-center gap-1 rounded-full bg-vital-50 px-2.5 py-1 font-semibold text-vital-800 ring-1 ring-inset ring-vital-200/80 ${t.caption}`}>
                     <Sparkles size={12} /> 今日活力
                 </span>
             </header>

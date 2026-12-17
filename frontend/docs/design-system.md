@@ -12,17 +12,19 @@
 
 ## 颜色
 
-整体视觉采用 **「晶透翡翠 · 现代旗舰医疗」** 调性：以高通透冷瓷白（Optical Porcelain）结合磨砂玻璃高光卡片，配以晶透翡翠绿与双色定制矢量/3D 磨砂图标，兼具 Apple Health 级精密度与医疗信赖感。
+整体视觉采用 **「钛白曜石 · 语义多彩」**（对标 Apple Health iOS 18 与 Linear）：以 85% 纯净无彩色钛白画布（`#F5F6F8`）+ 纯白高光卡片 + 曜石炭黑（`#101318` / `#181C24`）承载主交互，拒绝满屏单色渲染；各业务领域拥有独立的高辨识度语义点缀色。
 
 | 名称 | 色系 | 用途 |
 | --- | --- | --- |
-| `brand` | 晶透翡翠（luminous emerald） | 品牌色。主按钮（`brand-700`，悬停 `brand-800`）、品牌标识、选中态、已填写的信息、链接文字（`brand-800`）、浅底高亮（`brand-50`） |
-| `ink` | 冷瓷白与曜石墨（optical porcelain & obsidian） | 文字与表面。标题 `ink-900`，正文 `ink-700`，次要文字 `ink-600`，最浅可用正文 `ink-500`；分隔线 `ink-200`，页面底色 `ink-50` |
-| `accent` | 鸢尾靛（iris violet） | 只表示"助手在思考"或 REM 睡眠阶段。不用于别处 |
-| `info` | 冰川蓝（glacial azure） | 系统信息、"助手在说话"（播放音频）、睡眠与饮水指标 |
-| `success` | 翠竹绿（mint emerald） | 对勾图标、已完成徽标与在线状态圆点 |
-| `warning` | 流光琥珀（amber gold） | 需要注意但不危险：待确认、待补充、检验偏高偏低、建议尽快就诊 |
-| `danger` | 绯红（ruby crimson） | 只用于挂断、急症、错误、心率波形 |
+| `ink` | 钛白与曜石墨（titanium & obsidian） | 85% 画布、文字与主胶囊按钮。标题/激活胶囊/用户气泡 `ink-900` / `ink-800`，正文 `ink-700`，次要文字 `ink-500`；分隔线 `ink-200`，页面底色 `ink-50` |
+| `brand` | 星云蓝靛（indigo sapphire） | AI 智能诊室专属色、语音聆听态光球与关键要点高亮 |
+| `royal` | 政务深海蓝（official sapphire） | 国家医保电子凭证卡面、医保专区与报销指标 |
+| `vital` | 活力珊瑚橙（activity coral） | Apple Health 风格今日步数圆环、卡路里与用药安全 |
+| `info` | 晴空冰蓝（ocean sky） | 检验报告解读、睡眠、饮水指标与"助手在说话" |
+| `accent` | 紫晶（amethyst violet） | 只表示"助手在思考"或 REM 睡眠阶段 |
+| `success` | 微点翠绿（mint） | **严格仅限**小对勾图标和在线小圆点，绝不作大面积色块 |
+| `warning` | 琥珀金（amber gold） | 需要注意但不危险：待确认、检验偏高偏低、建议尽快就诊 |
+| `danger` | 绯红（rose crimson） | 心率波形、挂断、急症高危与错误 |
 
 规则：
 

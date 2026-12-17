@@ -25,10 +25,10 @@ const SuggestionScroller: React.FC<SuggestionScrollerProps> = ({ onSend }) => {
                 <button
                     key={text}
                     onClick={() => onSend(text)}
-                    className={`group shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/95 pl-3.5 pr-3 text-ink-800 shadow-raised ring-1 ring-inset ring-ink-200/85 hover:bg-brand-50 hover:text-brand-800 hover:ring-brand-200 active:scale-[0.98] transition duration-fast ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'}`}
+                    className={`group shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/95 pl-3.5 pr-3 text-ink-800 shadow-raised ring-1 ring-inset ring-ink-200/85 hover:bg-ink-50 hover:text-ink-900 hover:ring-ink-300 active:scale-[0.98] transition duration-fast ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'}`}
                 >
                     <span>{text}</span>
-                    <ArrowUpRight size={14} className="text-ink-400 group-hover:text-brand-700 transition-colors duration-fast shrink-0" />
+                    <ArrowUpRight size={14} className="text-ink-400 group-hover:text-ink-900 transition-colors duration-fast shrink-0" />
                 </button>
             ))}
         </div>

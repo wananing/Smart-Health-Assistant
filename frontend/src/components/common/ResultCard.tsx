@@ -4,32 +4,41 @@ import { useTextScale } from '../../design/textScale';
 
 /**
  * Building blocks shared by every result card in the chat, reading as high-precision
- * modern clinical glass stationery: optical white surface, top tone hairline,
- * duotone icon tile + display title header, recessed stat tiles, and clean footnotes.
+ * Apple Health monochrome stationery: pure white surface, subtle domain top hairline,
+ * multi-accent duotone icon tile, recessed stat tiles, and clean neutral footnotes.
  */
 
-export type Tone = 'brand' | 'success' | 'warning' | 'danger' | 'neutral';
+export type Tone = 'brand' | 'royal' | 'vital' | 'info' | 'success' | 'warning' | 'danger' | 'neutral';
 export type CardIconComponent = ElementType<{ size?: number | string; className?: string }>;
 
 const BADGE_TONES: Record<Tone, string> = {
     brand: 'bg-brand-50 text-brand-800 ring-brand-200',
-    success: 'bg-success-50 text-success-700 ring-success-100',
+    royal: 'bg-royal-50 text-royal-800 ring-royal-200',
+    vital: 'bg-vital-50 text-vital-800 ring-vital-200',
+    info: 'bg-info-50 text-info-800 ring-info-200',
+    success: 'bg-ink-50 text-ink-800 ring-ink-200',
     warning: 'bg-warning-50 text-warning-800 ring-warning-200',
     danger: 'bg-danger-50 text-danger-700 ring-danger-200',
     neutral: 'bg-ink-50 text-ink-700 ring-ink-200',
 };
 
 const ICON_TONES: Record<Tone, string> = {
-    brand: 'bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/70',
-    success: 'bg-success-50 text-success-700 ring-1 ring-inset ring-success-100',
+    brand: 'bg-brand-50 text-brand-600 ring-1 ring-inset ring-brand-200/75',
+    royal: 'bg-royal-50 text-royal-600 ring-1 ring-inset ring-royal-200/75',
+    vital: 'bg-vital-50 text-vital-600 ring-1 ring-inset ring-vital-200/75',
+    info: 'bg-info-50 text-info-600 ring-1 ring-inset ring-info-200/75',
+    success: 'bg-ink-50 text-ink-700 ring-1 ring-inset ring-ink-200/80',
     warning: 'bg-warning-50 text-warning-700 ring-1 ring-inset ring-warning-200/80',
     danger: 'bg-danger-50 text-danger-600 ring-1 ring-inset ring-danger-200/80',
     neutral: 'bg-ink-100 text-ink-600 ring-1 ring-inset ring-ink-200/80',
 };
 
 const ACCENT_BAR_TONES: Record<Tone, string> = {
-    brand: 'from-brand-500/75 via-brand-400/40 to-transparent',
-    success: 'from-success-500/70 via-brand-300/30 to-transparent',
+    brand: 'from-brand-500/75 via-brand-400/35 to-transparent',
+    royal: 'from-royal-600/80 via-royal-400/35 to-transparent',
+    vital: 'from-vital-500/80 via-vital-300/35 to-transparent',
+    info: 'from-info-500/75 via-info-300/35 to-transparent',
+    success: 'from-ink-400/60 via-ink-200/30 to-transparent',
     warning: 'from-warning-500/85 via-warning-300/40 to-transparent',
     danger: 'from-danger-500/90 via-danger-300/45 to-transparent',
     neutral: 'from-ink-300/80 via-ink-200/40 to-transparent',
@@ -80,7 +89,10 @@ export const Badge: FC<{ tone?: Tone; children: ReactNode }> = ({ tone = 'neutra
 };
 
 const VALUE_TONES: Record<Tone, string> = {
-    brand: 'text-brand-800',
+    brand: 'text-brand-700',
+    royal: 'text-royal-700',
+    vital: 'text-vital-700',
+    info: 'text-info-700',
     success: 'text-ink-900',
     warning: 'text-warning-700',
     danger: 'text-danger-700',
@@ -91,10 +103,10 @@ const VALUE_TONES: Record<Tone, string> = {
 export const Stat: FC<{ label: string; value: ReactNode; sub?: ReactNode; tone?: Tone }> = ({ label, value, sub, tone = 'neutral' }) => {
     const t = useTextScale();
     return (
-        <div className="min-w-0 rounded-control bg-ink-50/90 ring-1 ring-inset ring-ink-200/65 px-3 py-2.5">
-            <div className={`text-ink-600 ${t.caption}`}>{label}</div>
+        <div className="min-w-0 rounded-control bg-ink-50/90 ring-1 ring-inset ring-ink-200/70 px-3 py-2.5">
+            <div className={`text-ink-500 ${t.caption}`}>{label}</div>
             <div className={`mt-0.5 font-semibold tabular-nums truncate ${t.callout} ${VALUE_TONES[tone]}`}>{value}</div>
-            {sub && <div className={`mt-0.5 text-ink-600 truncate ${t.caption}`}>{sub}</div>}
+            {sub && <div className={`mt-0.5 text-ink-500 truncate ${t.caption}`}>{sub}</div>}
         </div>
     );
 };
@@ -104,7 +116,7 @@ export const SectionLabel: FC<{ children: ReactNode }> = ({ children }) => {
     const t = useTextScale();
     return (
         <div className={`mb-1.5 flex items-center gap-1.5 font-semibold text-ink-600 ${t.caption}`}>
-            <span className="w-1 h-3 rounded-full bg-brand-400/80 shrink-0" aria-hidden="true" />
+            <span className="w-1 h-3 rounded-full bg-ink-400 shrink-0" aria-hidden="true" />
             <span>{children}</span>
         </div>
     );
@@ -114,8 +126,8 @@ export const SectionLabel: FC<{ children: ReactNode }> = ({ children }) => {
 export const Note: FC<{ icon?: CardIconComponent; children: ReactNode }> = ({ icon: Icon, children }) => {
     const t = useTextScale();
     return (
-        <p className={`flex gap-2 rounded-control bg-ink-50/90 ring-1 ring-inset ring-ink-200/65 px-3 py-2.5 text-ink-700 ${t.caption}`}>
-            {Icon && <Icon size={14} className="mt-0.5 shrink-0 text-brand-700" />}
+        <p className={`flex gap-2 rounded-control bg-ink-50/90 ring-1 ring-inset ring-ink-200/70 px-3 py-2.5 text-ink-700 ${t.caption}`}>
+            {Icon && <Icon size={14} className="mt-0.5 shrink-0 text-ink-500" />}
             <span>{children}</span>
         </p>
     );

@@ -23,10 +23,10 @@ const ConclusionCard: FC<ConclusionCardProps> = ({ recommendation, onOpenDetails
         <section
             data-testid="conclusion-card"
             aria-label="分诊建议"
-            className="rounded-card bg-gradient-to-br from-white to-brand-50/70 p-3.5 shadow-raised animate-rise motion-reduce:animate-none"
+            className="rounded-card surface-card ring-1 ring-inset ring-ink-200/80 p-3.5 animate-rise motion-reduce:animate-none"
         >
             <div className="flex items-center gap-2 mb-1.5">
-                <span className="w-6 h-6 rounded-full bg-brand-700 text-white flex items-center justify-center shrink-0">
+                <span className="w-6 h-6 rounded-full bg-ink-900 text-white flex items-center justify-center shrink-0">
                     <Stethoscope size={13} />
                 </span>
                 <span className={`font-semibold text-ink-900 ${isElderMode ? 'text-title' : 'text-body'}`}>分诊建议</span>
@@ -41,12 +41,12 @@ const ConclusionCard: FC<ConclusionCardProps> = ({ recommendation, onOpenDetails
             )}
             <div className="flex items-center gap-1.5 mt-2 flex-wrap">
                 {departments.map(dept => (
-                    <span key={dept} className={`rounded-full bg-brand-700 text-white px-2.5 py-0.5 font-semibold ${isElderMode ? 'text-callout' : 'text-caption'}`}>{dept}</span>
+                    <span key={dept} className={`rounded-full bg-ink-900 text-white px-2.5 py-0.5 font-semibold ${isElderMode ? 'text-callout' : 'text-caption'}`}>{dept}</span>
                 ))}
                 <button
                     type="button"
                     onClick={onOpenDetails}
-                    className={`ml-auto inline-flex items-center gap-0.5 font-semibold text-brand-800 hover:text-brand-900 ${isElderMode ? 'text-callout' : 'text-caption'}`}
+                    className={`ml-auto inline-flex items-center gap-0.5 font-semibold text-ink-800 hover:text-ink-900 ${isElderMode ? 'text-callout' : 'text-caption'}`}
                 >
                     完整建议 <ChevronRight size={14} />
                 </button>

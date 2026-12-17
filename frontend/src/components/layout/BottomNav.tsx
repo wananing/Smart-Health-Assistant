@@ -220,10 +220,10 @@ const BottomNav = () => {
                             onClick={() => enterChatMode(mod.id)}
                             aria-current={active ? 'page' : undefined}
                             className={`shrink-0 flex items-center gap-1.5 rounded-full pl-3 pr-3.5 whitespace-nowrap active:scale-[0.97] transition duration-fast ${isElderMode ? 'h-11 text-callout' : 'h-9 text-body'} ${active
-                                ? 'bg-gradient-to-br from-brand-600 to-brand-800 text-white font-semibold shadow-raised ring-1 ring-inset ring-white/25'
-                                : 'bg-white/95 text-ink-800 shadow-raised ring-1 ring-inset ring-ink-200/80 hover:bg-brand-50 hover:text-brand-800 hover:ring-brand-200'}`}
+                                ? 'bg-ink-900 text-white font-semibold shadow-raised ring-1 ring-inset ring-white/15'
+                                : 'bg-white/95 text-ink-800 shadow-raised ring-1 ring-inset ring-ink-200/85 hover:bg-ink-50 hover:text-ink-900 hover:ring-ink-300'}`}
                         >
-                            <mod.icon size={isElderMode ? 20 : 17} className={active ? 'text-white' : 'text-brand-700'} />
+                            <mod.icon size={isElderMode ? 20 : 17} className={active ? 'text-white' : mod.iconTone} />
                             {mod.name}
                         </button>
                     );
