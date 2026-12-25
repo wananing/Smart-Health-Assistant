@@ -4,6 +4,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### 新增
+
+- **Telnyx 语音适配**：`ASR_PROVIDER=telnyx` / `TTS_PROVIDER=telnyx` 接入 Telnyx 的 WebSocket 流式 ASR（Deepgram `nova-3`，中文，带中间结果与服务端端点）和 TTS。配置见 `backend/.env.example`。
+
 ## [0.6.0]
 
 ### 新增
