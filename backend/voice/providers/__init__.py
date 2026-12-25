@@ -12,6 +12,8 @@ Providers:
               fake ASR never hears anything, the fake TTS speaks silence).
   volcengine  火山引擎 streaming ASR (sauc bigmodel) + bidirectional TTS,
               verified live; see ``providers/volcengine.py``.
+  telnyx      Telnyx streaming ASR + TTS over WebSockets, Chinese (zh); see
+              ``providers/telnyx.py``.
   dashscope   阿里云百炼. Credentials resolve; the adapter is not implemented.
 """
 from __future__ import annotations
@@ -85,6 +87,11 @@ _ASR_PROFILES: dict[str, _SpeechProfile] = {
         default_model="bigmodel",
         accepts_app_token_pair=True,
     ),
+    "telnyx": _SpeechProfile(
+        api_key_envs=("TELNYX_API_KEY",),
+        default_endpoint="wss://api.telnyx.com/v2/speech-to-text/transcription",
+        default_model="nova-3",
+    ),
     "dashscope": _SpeechProfile(api_key_envs=("DASHSCOPE_API_KEY",)),
 }
 
@@ -102,6 +109,12 @@ _TTS_PROFILES: dict[str, _SpeechProfile] = {
         # Confirmed live with resource seed-tts-1.0.
         default_voice="zh_female_shuangkuaisisi_moon_bigtts",
         accepts_app_token_pair=True,
+    ),
+    "telnyx": _SpeechProfile(
+        api_key_envs=("TELNYX_API_KEY",),
+        voice_envs=("TELNYX_TTS_VOICE",),
+        default_endpoint="wss://api.telnyx.com/v2/text-to-speech/speech",
+        default_voice="Telnyx.Qwen3TTS.Delta",
     ),
     "dashscope": _SpeechProfile(
         api_key_envs=("DASHSCOPE_API_KEY",),
@@ -233,6 +246,10 @@ def create_asr_provider(settings: SpeechSettings) -> AsrProvider:
         from voice.providers.volcengine import create_volcengine_asr
 
         return create_volcengine_asr(settings)
+    if settings.provider == "telnyx":
+        from voice.providers.telnyx import create_telnyx_asr
+
+        return create_telnyx_asr(settings)
     if settings.provider == "dashscope":
         raise SpeechConfigurationError(
             "The DashScope (百炼) ASR adapter is not implemented yet; "
@@ -250,6 +267,10 @@ def create_tts_provider(settings: SpeechSettings) -> TtsProvider:
         from voice.providers.volcengine import create_volcengine_tts
 
         return create_volcengine_tts(settings)
+    if settings.provider == "telnyx":
+        from voice.providers.telnyx import create_telnyx_tts
+
+        return create_telnyx_tts(settings)
     if settings.provider == "dashscope":
         raise SpeechConfigurationError(
             "The DashScope (百炼) TTS adapter is not implemented yet; "

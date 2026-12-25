@@ -39,7 +39,8 @@ jobs:
             test_llm.py test_vision.py test_main_config.py test_observability.py test_evals.py \
             test_clinic_graph.py test_graph_build.py test_handoff.py test_cards.py test_skill_tools.py \
             test_voice_protocol.py test_voice_providers.py test_voice_render.py test_voice_gateway.py \
-            test_voice_clinic.py test_voice_volc_protocol.py test_voice_runs.py test_voice_contract.py
+            test_voice_clinic.py test_voice_volc_protocol.py test_voice_runs.py test_voice_contract.py \
+            test_voice_telnyx.py
 
   frontend-checks:
     name: Frontend Lint, Build & Playwright Voice E2E

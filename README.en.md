@@ -137,7 +137,7 @@ The bottleneck is model time-to-first-token (1.3–1.7 s measured) and the seria
 
 - **Echo cancellation on real phones is not yet verified.** All tests above used synthetic audio. Whether the browser's AEC removes the assistant's own voice on a phone speaker decides how well open-mic barge-in works; try it with headphones first. When the client reports no AEC, the gateway falls back to half duplex (tap to interrupt).
 - **Voice covers the AI clinic only.** Insurance, pharmacy and report specialists are text-only; the 📞 button appears on the home chat and in the clinic.
-- **Speech providers:** Volcengine is verified live; a `fake` provider supports offline development and tests; an Alibaba Cloud Model Studio adapter is not implemented yet.
+- **Speech providers:** Volcengine and Telnyx are verified live (the default Telnyx voice has no speed control, so elder mode does not slow speech down); a `fake` provider supports offline development and tests; an Alibaba Cloud Model Studio adapter is not implemented yet.
 
 The full design (turn model, barge-in, read-back, emergency handling, client protocol, privacy, evaluation) is in [`docs/voice-clinic.md`](docs/voice-clinic.md) (Chinese).
 
@@ -252,6 +252,11 @@ ASR_PROVIDER=volcengine
 TTS_PROVIDER=volcengine
 VOLC_VOICE_API_KEY=your_voice_api_key
 # Optional: ASR_URL (default bigmodel_async, with live captions), TTS_SPEAKER, ASR_END_WINDOW_MS … see .env.example
+
+# Or use Telnyx (Chinese streaming ASR + TTS, one API key):
+# ASR_PROVIDER=telnyx
+# TTS_PROVIDER=telnyx
+# TELNYX_API_KEY=your_api_key
 
 # No speech account? Offline doubles for UI work:
 # ASR_PROVIDER=fake   # hears nothing; use "type" in the call screen

@@ -141,7 +141,7 @@ flowchart LR
 
 - **真机回声消除尚未验证**：以上测试都用合成音频完成。手机外放时浏览器 AEC 能否消干净助手自己的声音，决定开放麦打断的效果；建议先戴耳机体验。客户端上报不支持 AEC 时，网关会自动退到半双工（助手说话时只能点屏幕打断）。
 - **语音目前只覆盖 AI 诊室**：医保、药房、报告等专科仍走文字；电话按钮只在首页和诊室显示。
-- **语音服务商**：已实测火山引擎；`fake` 服务商用于离线开发和测试；阿里云百炼适配器尚未实现。
+- **语音服务商**：已实测火山引擎和 Telnyx（Telnyx 默认音色不支持调节语速，长辈模式不会放慢播报）；`fake` 服务商用于离线开发和测试；阿里云百炼适配器尚未实现。
 
 完整设计（回合模型、打断、复述确认、急症处理、客户端协议、隐私、评测）见 [docs/voice-clinic.md](docs/voice-clinic.md)。
 
@@ -277,6 +277,11 @@ ASR_PROVIDER=volcengine
 TTS_PROVIDER=volcengine
 VOLC_VOICE_API_KEY=your_voice_api_key
 # 可选：ASR_URL（默认 bigmodel_async，带实时字幕）、TTS_SPEAKER、ASR_END_WINDOW_MS 等，见 .env.example
+
+# 或使用 Telnyx（中文流式 ASR + TTS，一个 API Key）：
+# ASR_PROVIDER=telnyx
+# TTS_PROVIDER=telnyx
+# TELNYX_API_KEY=your_api_key
 
 # 没有语音服务账号时，可用离线替身开发界面：
 # ASR_PROVIDER=fake   # 听不到声音，用通话界面里的“打字”输入
